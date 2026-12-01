@@ -1,0 +1,1 @@
+{"acceptance_rate": 0.75, "accepted": 24, "candidates": 32, "mean_reward_accepted": 0.8973, "mean_reward_all": 0.673, "mean_shopper_calls_accepted": 2.08, "mode": "multi_turn_user", "rejection_reasons": {"not_done": 8, "reward_below_threshold": 8, "runtime_error": 6}, "teacher_model": "gpt-6.1-terra"}

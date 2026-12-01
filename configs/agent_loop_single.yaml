@@ -1,0 +1,2 @@
+- name: pi_shop_single_turn
+  _target_: pi_verl_shop.agent_loops.PiShopSingleTurnAgentLoop

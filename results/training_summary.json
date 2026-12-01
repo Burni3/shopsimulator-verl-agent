@@ -1,0 +1,475 @@
+{
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97.9 GB VRAM, 48 CPU, 176.9 GB RAM)",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "framework": "volcengine/verl 0.10.0.dev + SGLang 0.5.15.post1 + PyTorch 2.11.0+cu129 + Pi 0.84.2",
+  "scheme1_single_turn": {
+    "sft_data": {
+      "mode": "single_turn",
+      "input_trajectories": 128,
+      "kept_records": 110,
+      "skipped_too_long": 18,
+      "train_rows": 99,
+      "val_rows": 11,
+      "max_tokens": 8192,
+      "max_obs_chars": 1800
+    },
+    "sft_train": {
+      "steps": [
+        {
+          "step": 1.0,
+          "train/loss": 0.21467266976833344,
+          "train/grad_norm": 16.625,
+          "train/global_tokens": 17197.0,
+          "perf/max_memory_allocated_gb": 20.63025999069214
+        },
+        {
+          "step": 2.0,
+          "train/loss": 0.15344175696372986,
+          "train/grad_norm": 10.8125,
+          "train/global_tokens": 19616.0,
+          "perf/max_memory_allocated_gb": 27.549567699432373
+        },
+        {
+          "step": 3.0,
+          "train/loss": 0.33644938468933105,
+          "train/grad_norm": 26.125,
+          "train/global_tokens": 11468.0,
+          "perf/max_memory_allocated_gb": 27.549567699432373
+        },
+        {
+          "step": 4.0,
+          "train/loss": 0.31095731258392334,
+          "train/grad_norm": 14.0,
+          "train/global_tokens": 15244.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 5.0,
+          "train/loss": 0.1717764437198639,
+          "train/grad_norm": 6.875,
+          "train/global_tokens": 13892.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 6.0,
+          "train/loss": 0.14445289969444275,
+          "train/grad_norm": 4.78125,
+          "train/global_tokens": 16733.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 7.0,
+          "train/loss": 0.14091069996356964,
+          "train/grad_norm": 5.78125,
+          "train/global_tokens": 11527.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 8.0,
+          "train/loss": 0.13240139186382294,
+          "train/grad_norm": 5.3125,
+          "train/global_tokens": 13517.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 9.0,
+          "train/loss": 0.12560757994651794,
+          "train/grad_norm": 6.0625,
+          "train/global_tokens": 9488.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 10.0,
+          "train/loss": 0.1474202275276184,
+          "train/grad_norm": 4.71875,
+          "train/global_tokens": 17492.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 11.0,
+          "train/loss": 0.11241196095943451,
+          "train/grad_norm": 4.34375,
+          "train/global_tokens": 12227.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 12.0,
+          "train/loss": 0.1158805787563324,
+          "train/grad_norm": 4.46875,
+          "train/global_tokens": 11733.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 13.0,
+          "train/loss": 0.1993388533592224,
+          "train/grad_norm": 7.15625,
+          "train/global_tokens": 9768.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 14.0,
+          "train/loss": 0.11923400312662125,
+          "train/grad_norm": 5.84375,
+          "train/global_tokens": 14488.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 15.0,
+          "train/loss": 0.1690409928560257,
+          "train/grad_norm": 5.53125,
+          "train/global_tokens": 13478.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 16.0,
+          "train/loss": 0.18760760128498077,
+          "train/grad_norm": 6.65625,
+          "train/global_tokens": 16234.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 17.0,
+          "train/loss": 0.1334371566772461,
+          "train/grad_norm": 5.0625,
+          "train/global_tokens": 11954.0,
+          "perf/max_memory_allocated_gb": 28.76133966445923
+        },
+        {
+          "step": 18.0,
+          "train/loss": 0.11881879717111588,
+          "train/grad_norm": 4.3125,
+          "train/global_tokens": 15777.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 19.0,
+          "train/loss": 0.10240989923477173,
+          "train/grad_norm": 4.46875,
+          "train/global_tokens": 16426.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 20.0,
+          "train/loss": 0.13076511025428772,
+          "train/grad_norm": 4.375,
+          "train/global_tokens": 14321.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 21.0,
+          "train/loss": 0.1584714651107788,
+          "train/grad_norm": 6.59375,
+          "train/global_tokens": 13833.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 22.0,
+          "train/loss": 0.1263725310564041,
+          "train/grad_norm": 5.34375,
+          "train/global_tokens": 16648.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 23.0,
+          "train/loss": 0.14773470163345337,
+          "train/grad_norm": 6.59375,
+          "train/global_tokens": 11984.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        },
+        {
+          "step": 24.0,
+          "train/loss": 0.1172812283039093,
+          "train/grad_norm": 3.09375,
+          "train/global_tokens": 16334.0,
+          "perf/max_memory_allocated_gb": 29.02137041091919
+        }
+      ],
+      "final_val_loss": "0.11227354407310486"
+    },
+    "grpo_train": [
+      {
+        "training/global_step": 1.0,
+        "critic/score/mean": 0.0625,
+        "critic/score/max": 1.0,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": -1.4999969005584717,
+        "actor/kl_loss": 0.0,
+        "actor/grad_norm": 7.717332363128662,
+        "actor/entropy": 0.09604420512914658,
+        "training/rollout_actor_probs_pearson_corr": 0.9997414350509644,
+        "rollout_corr/ppl_ratio": 0.9996717572212219,
+        "rollout_corr/k3_kl": 3.44314357789699e-05,
+        "response_length/mean": 156.0,
+        "response_length/max": 2481.0,
+        "prompt_length/mean": 44.25,
+        "num_turns/mean": 1.375,
+        "num_turns/max": 7.0,
+        "timing_s/gen": 4.783211059999985,
+        "timing_s/step": 35.87277939800015,
+        "actor/perf/max_memory_allocated_gb": 41.24269676208496,
+        "perf/total_num_tokens": 3204.0
+      },
+      {
+        "training/global_step": 2.0,
+        "critic/score/mean": 0.4500000476837158,
+        "critic/score/max": 0.8333333134651184,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.1670173853635788,
+        "actor/kl_loss": 2.7682284780894406e-05,
+        "actor/grad_norm": 1.9204916954040527,
+        "actor/entropy": 0.1880262941122055,
+        "training/rollout_actor_probs_pearson_corr": 0.9995551705360413,
+        "rollout_corr/ppl_ratio": 0.999283492565155,
+        "rollout_corr/k3_kl": 0.0005660836468450725,
+        "response_length/mean": 2881.875,
+        "response_length/max": 3966.0,
+        "prompt_length/mean": 408.0,
+        "num_turns/mean": 6.125,
+        "num_turns/max": 10.0,
+        "timing_s/gen": 8.788890594000122,
+        "timing_s/step": 22.459589285999982,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 52638.0
+      },
+      {
+        "training/global_step": 3.0,
+        "critic/score/mean": 0.42101651430130005,
+        "critic/score/max": 1.0,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.2982859229668975,
+        "actor/kl_loss": 4.943018072367522e-05,
+        "actor/grad_norm": 1.9586912393569946,
+        "actor/entropy": 0.15852372348308563,
+        "training/rollout_actor_probs_pearson_corr": 0.9996612668037415,
+        "rollout_corr/ppl_ratio": 1.0006039142608643,
+        "rollout_corr/k3_kl": 0.0003761755651794374,
+        "response_length/mean": 2908.8125,
+        "response_length/max": 4231.0,
+        "prompt_length/mean": 408.0,
+        "num_turns/mean": 6.875,
+        "num_turns/max": 20.0,
+        "timing_s/gen": 10.787028124000017,
+        "timing_s/step": 24.81010676799997,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 53069.0
+      },
+      {
+        "training/global_step": 4.0,
+        "critic/score/mean": 0.1707589328289032,
+        "critic/score/max": 1.0,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.16157744312658906,
+        "actor/kl_loss": 6.799336563290126e-05,
+        "actor/grad_norm": 1.344089388847351,
+        "actor/entropy": 0.20206765830516815,
+        "training/rollout_actor_probs_pearson_corr": 0.9998645186424255,
+        "rollout_corr/ppl_ratio": 1.0000782012939453,
+        "rollout_corr/k3_kl": 6.324153946479782e-05,
+        "response_length/mean": 3000.125,
+        "response_length/max": 3948.0,
+        "prompt_length/mean": 408.0,
+        "num_turns/mean": 7.0,
+        "num_turns/max": 19.0,
+        "timing_s/gen": 10.799919800999987,
+        "timing_s/step": 106.15638059599996,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 54530.0
+      }
+    ]
+  },
+  "scheme2_multi_turn_user": {
+    "teacher_collection": {
+      "acceptance_rate": 0.75,
+      "accepted": 24,
+      "candidates": 32,
+      "mean_reward_accepted": 0.8973,
+      "mean_reward_all": 0.673,
+      "mean_shopper_calls_accepted": 2.08,
+      "mode": "multi_turn_user",
+      "rejection_reasons": {
+        "not_done": 8,
+        "reward_below_threshold": 8,
+        "runtime_error": 6
+      },
+      "teacher_model": "gpt-6.1-terra"
+    },
+    "sft_data": {
+      "mode": "multi_turn_user",
+      "input_trajectories": 24,
+      "kept_records": 21,
+      "skipped_too_long": 3,
+      "train_rows": 19,
+      "val_rows": 2,
+      "max_tokens": 8192,
+      "max_obs_chars": 1800
+    },
+    "sft_train": {
+      "steps": [
+        {
+          "step": 1.0,
+          "train/loss": 0.753383994102478,
+          "train/grad_norm": 18.125,
+          "train/global_tokens": 15441.0,
+          "perf/max_memory_allocated_gb": 20.63025999069214
+        },
+        {
+          "step": 2.0,
+          "train/loss": 0.8387251496315002,
+          "train/grad_norm": 17.25,
+          "train/global_tokens": 16288.0,
+          "perf/max_memory_allocated_gb": 26.95167303085327
+        },
+        {
+          "step": 3.0,
+          "train/loss": 0.753239095211029,
+          "train/grad_norm": 40.0,
+          "train/global_tokens": 12857.0,
+          "perf/max_memory_allocated_gb": 26.95167303085327
+        },
+        {
+          "step": 4.0,
+          "train/loss": 0.805207371711731,
+          "train/grad_norm": 22.125,
+          "train/global_tokens": 13142.0,
+          "perf/max_memory_allocated_gb": 27.10550546646118
+        },
+        {
+          "step": 5.0,
+          "train/loss": 0.5062823295593262,
+          "train/grad_norm": 7.5,
+          "train/global_tokens": 14761.0,
+          "perf/max_memory_allocated_gb": 28.12122869491577
+        },
+        {
+          "step": 6.0,
+          "train/loss": 0.26213058829307556,
+          "train/grad_norm": 8.0625,
+          "train/global_tokens": 12581.0,
+          "perf/max_memory_allocated_gb": 28.12122869491577
+        },
+        {
+          "step": 7.0,
+          "train/loss": 0.41826575994491577,
+          "train/grad_norm": 8.9375,
+          "train/global_tokens": 12012.0,
+          "perf/max_memory_allocated_gb": 28.12122869491577
+        },
+        {
+          "step": 8.0,
+          "train/loss": 0.31598567962646484,
+          "train/grad_norm": 7.03125,
+          "train/global_tokens": 15894.0,
+          "perf/max_memory_allocated_gb": 28.12122869491577
+        }
+      ],
+      "final_val_loss": "nan"
+    },
+    "grpo_train": [
+      {
+        "training/global_step": 1.0,
+        "critic/score/mean": 0.03125,
+        "critic/score/max": 0.5,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": -1.499993920326233,
+        "actor/kl_loss": 0.0,
+        "actor/grad_norm": 30.581634521484375,
+        "actor/entropy": 0.851584255695343,
+        "training/rollout_actor_probs_pearson_corr": 0.9999337196350098,
+        "rollout_corr/ppl_ratio": 1.001632809638977,
+        "rollout_corr/k3_kl": 0.0001870681589934975,
+        "response_length/mean": 133.25,
+        "response_length/max": 2117.0,
+        "prompt_length/mean": 87.0,
+        "num_turns/mean": 1.3125,
+        "num_turns/max": 6.0,
+        "timing_s/gen": 58.81778321899992,
+        "timing_s/step": 89.93561696999996,
+        "actor/perf/max_memory_allocated_gb": 41.24269676208496,
+        "perf/total_num_tokens": 3524.0
+      },
+      {
+        "training/global_step": 2.0,
+        "critic/score/mean": 0.23854166269302368,
+        "critic/score/max": 0.8999999761581421,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.073055824264884,
+        "actor/kl_loss": 0.00011503854443617456,
+        "actor/grad_norm": 2.9124696254730225,
+        "actor/entropy": 0.617763340473175,
+        "training/rollout_actor_probs_pearson_corr": 0.999896228313446,
+        "rollout_corr/ppl_ratio": 1.0007590055465698,
+        "rollout_corr/k3_kl": 0.0001712302037049085,
+        "response_length/mean": 2528.0625,
+        "response_length/max": 3252.0,
+        "prompt_length/mean": 702.0,
+        "num_turns/mean": 7.25,
+        "num_turns/max": 13.0,
+        "timing_s/gen": 66.84319754599983,
+        "timing_s/step": 80.79936796999982,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 51681.0
+      },
+      {
+        "training/global_step": 3.0,
+        "critic/score/mean": 0.2737980782985687,
+        "critic/score/max": 0.875,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.15800190204754472,
+        "actor/kl_loss": 0.00013630591388391622,
+        "actor/grad_norm": 3.6209797859191895,
+        "actor/entropy": 0.502214789390564,
+        "training/rollout_actor_probs_pearson_corr": 0.999890923500061,
+        "rollout_corr/ppl_ratio": 0.9997713565826416,
+        "rollout_corr/k3_kl": 0.00016293884254992008,
+        "response_length/mean": 2190.0625,
+        "response_length/max": 4235.0,
+        "prompt_length/mean": 702.0,
+        "num_turns/mean": 7.3125,
+        "num_turns/max": 24.0,
+        "timing_s/gen": 30.812910653000017,
+        "timing_s/step": 44.07875677200036,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 46273.0
+      },
+      {
+        "training/global_step": 4.0,
+        "critic/score/mean": 0.39803165197372437,
+        "critic/score/max": 1.0,
+        "critic/score/min": 0.0,
+        "actor/pg_loss": 0.1594830211251974,
+        "actor/kl_loss": 0.00022241600595407363,
+        "actor/grad_norm": 3.840294122695923,
+        "actor/entropy": 0.49851131439208984,
+        "training/rollout_actor_probs_pearson_corr": 0.9998685121536255,
+        "rollout_corr/ppl_ratio": 1.000495195388794,
+        "rollout_corr/k3_kl": 0.00017193230451084673,
+        "response_length/mean": 2686.5625,
+        "response_length/max": 3887.0,
+        "prompt_length/mean": 702.0,
+        "num_turns/mean": 7.25,
+        "num_turns/max": 24.0,
+        "timing_s/gen": 24.8179688109999,
+        "timing_s/step": 118.79444136599977,
+        "actor/perf/max_memory_allocated_gb": 41.24272012710571,
+        "perf/total_num_tokens": 54217.0
+      }
+    ],
+    "shopper_server_final": {
+      "ok": true,
+      "active_sessions": 0,
+      "stats": {
+        "llm_calls": 256,
+        "llm_errors": 0,
+        "rule_calls": 0
+      }
+    }
+  },
+  "shopsimulator_final": {
+    "result": {
+      "active": 0,
+      "active_sessions": {},
+      "capacity": 20,
+      "free": 20
+    }
+  }
+}

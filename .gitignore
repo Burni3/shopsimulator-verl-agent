@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.env
+*.log
+!results/*.log
+*.pt
+*.parquet
+runs/
+checkpoints/
+hf_exports/
+raw_sft/
+tmp/
+.DS_Store
