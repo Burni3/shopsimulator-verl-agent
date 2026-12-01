@@ -1,0 +1,173 @@
+{
+  "benchmark": "official_test_200.jsonl (k=1, single_turn)",
+  "hardware_verl": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97.9 GB VRAM, 48 CPU, 176.9 GB RAM)",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "vocab_pruning": {
+    "original_vocab_size": 248320,
+    "pruned_vocab_size": 49152,
+    "prune_sec": 77,
+    "eval200_inflation_ratio": 1.0109,
+    "roundtrip_exact_rate": 1.0
+  },
+  "runs": [
+    {
+      "name": "slime_sft_base_vocab49k_1ep",
+      "framework": "Slime (Megatron)",
+      "stage": "SFT (1 ep, 3853 turn-level examples)",
+      "vocab": 49152,
+      "eval_keep_act_results": 3,
+      "train_sec": 1307,
+      "metrics": {
+        "r_loose": 0.5334,
+        "r_hard": 0.2176,
+        "r_success": 0.175,
+        "right_product_rate": 0.325,
+        "r_option": 0.2608,
+        "r_att": 0.5806,
+        "r_price": 0.705,
+        "done_rate": 0.99
+      }
+    },
+    {
+      "name": "slime_sft_v2_clean_vocab49k_ep2",
+      "framework": "Slime (Megatron)",
+      "stage": "SFT (2 ep, 295 clean+upsampled trajs)",
+      "vocab": 49152,
+      "eval_keep_act_results": 3,
+      "train_sec": 902,
+      "metrics": {
+        "r_loose": 0.6349,
+        "r_hard": 0.3152,
+        "r_success": 0.27,
+        "right_product_rate": 0.44,
+        "r_option": 0.3383,
+        "r_att": 0.6774,
+        "r_price": 0.84,
+        "done_rate": 0.995
+      }
+    },
+    {
+      "name": "slime_gspo_vocab49k",
+      "framework": "Slime (Megatron)",
+      "stage": "GSPO (100 steps rl_500, 2000 rollouts)",
+      "vocab": 49152,
+      "eval_keep_act_results": 3,
+      "train_sec": 9680.41,
+      "eval_sec": 282.32,
+      "metrics": {
+        "r_loose": 0.700298,
+        "r_hard": 0.397411,
+        "r_success": 0.35,
+        "right_product_rate": 0.52,
+        "r_option": 0.41,
+        "r_att": 0.751494,
+        "r_price": 0.855,
+        "done_rate": 0.965
+      }
+    },
+    {
+      "name": "slime_author_grpo",
+      "framework": "Slime (Megatron)",
+      "stage": "GRPO (100 steps rl_500, 2000 rollouts)",
+      "vocab": 248320,
+      "eval_keep_act_results": 3,
+      "metrics": {
+        "r_loose": 0.716826,
+        "r_hard": 0.440357,
+        "r_success": 0.4,
+        "right_product_rate": 0.54,
+        "r_option": 0.453333,
+        "r_att": 0.763486,
+        "r_price": 0.875,
+        "done_rate": 0.955
+      }
+    },
+    {
+      "name": "verl_sft_vocab49k_1ep",
+      "framework": "veRL 0.10 (FSDP)",
+      "stage": "SFT (1 ep, 420 whole trajs, packed 49152)",
+      "vocab": 49152,
+      "eval_keep_act_results": 0,
+      "train_sec": 369,
+      "eval_sec": 58,
+      "val_loss": 0.102122,
+      "peak_vram_allocated_gb": 30.64,
+      "peak_vram_reserved_gb": 35.27,
+      "metrics": {
+        "r_loose": 0.603318,
+        "r_hard": 0.285745,
+        "r_success": 0.25,
+        "right_product_rate": 0.44,
+        "r_option": 0.313333,
+        "r_att": 0.655117,
+        "r_price": 0.745,
+        "done_rate": 0.94,
+        "avg_shop_act_calls": 7.035
+      }
+    },
+    {
+      "name": "verl_sft_vocab49k_3ep",
+      "framework": "veRL 0.10 (FSDP)",
+      "stage": "SFT (3 ep, 420 whole trajs, packed 16384)",
+      "vocab": 49152,
+      "eval_keep_act_results": 0,
+      "train_sec": 727,
+      "eval_sec": 163,
+      "val_loss": 0.1289,
+      "peak_vram_allocated_gb": 22.81,
+      "peak_vram_reserved_gb": 26.13,
+      "metrics": {
+        "r_loose": 0.606943,
+        "r_hard": 0.413735,
+        "r_success": 0.385,
+        "right_product_rate": 0.475,
+        "r_option": 0.443333,
+        "r_att": 0.630706,
+        "r_price": 0.7,
+        "done_rate": 0.8,
+        "avg_shop_act_calls": 9.185
+      }
+    },
+    {
+      "name": "verl_grpo_vocab49k_keep0",
+      "framework": "veRL 0.10 (FSDP + SGLang async)",
+      "stage": "GRPO (100 steps rl_500, 2000 rollouts, OFFLOAD=0)",
+      "vocab": 49152,
+      "eval_keep_act_results": 0,
+      "train_sec": 2360,
+      "eval_sec": 47,
+      "peak_actor_vram_allocated_gb": 35.11,
+      "metrics": {
+        "r_loose": 0.789583,
+        "r_hard": 0.565732,
+        "r_success": 0.53,
+        "right_product_rate": 0.625,
+        "r_option": 0.593333,
+        "r_att": 0.829454,
+        "r_price": 0.875,
+        "done_rate": 0.985,
+        "avg_shop_act_calls": 4.955
+      }
+    },
+    {
+      "name": "verl_grpo_vocab49k_keep3",
+      "framework": "veRL 0.10 (FSDP + SGLang async)",
+      "stage": "GRPO (100 steps rl_500, cross-checked under Slime keep=3 eval)",
+      "vocab": 49152,
+      "eval_keep_act_results": 3,
+      "train_sec": 2360,
+      "eval_sec": 72,
+      "metrics": {
+        "r_loose": 0.79774,
+        "r_hard": 0.566667,
+        "r_success": 0.53,
+        "right_product_rate": 0.62,
+        "r_option": 0.589167,
+        "r_att": 0.836998,
+        "r_price": 0.9,
+        "done_rate": 0.985,
+        "avg_shop_act_calls": 5.65
+      }
+    }
+  ]
+}

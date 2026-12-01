@@ -35,7 +35,7 @@ async def eval_one(
                 env_url=args.env_url,
                 shopper_url=args.shopper_url if args.mode == "multi_turn_user" else None,
                 mode=args.mode,
-                keep_act_results=0,
+                keep_act_results=args.keep_act_results,
                 max_obs_chars=args.max_obs_chars,
                 max_shopper_turns=args.max_shopper_turns,
                 pi_bin=os.environ.get("PI_BIN", "pi"),
@@ -121,14 +121,15 @@ def main() -> None:
     parser.add_argument("--api-key", default="EMPTY")
     parser.add_argument("--env-url", default="http://127.0.0.1:5000/api/shop_agent")
     parser.add_argument("--shopper-url", default="http://127.0.0.1:5001/api/shopper")
-    parser.add_argument("--limit", type=int, default=20)
-    parser.add_argument("--concurrency", type=int, default=4)
-    parser.add_argument("--max-turns", type=int, default=24)
+    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--concurrency", type=int, default=16)
+    parser.add_argument("--max-turns", type=int, default=40)
     parser.add_argument("--max-shopper-turns", type=int, default=8)
-    parser.add_argument("--max-obs-chars", type=int, default=1800)
+    parser.add_argument("--keep-act-results", type=int, default=0)
+    parser.add_argument("--max-obs-chars", type=int, default=0)
     parser.add_argument("--context-window", type=int, default=16384)
-    parser.add_argument("--max-tokens", type=int, default=1024)
-    parser.add_argument("--timeout", type=float, default=180.0)
+    parser.add_argument("--max-tokens", type=int, default=2048)
+    parser.add_argument("--timeout", type=float, default=240.0)
     args = parser.parse_args()
     asyncio.run(async_main(args))
 

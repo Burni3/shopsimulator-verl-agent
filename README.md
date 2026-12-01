@@ -25,7 +25,21 @@
 
 完整机器可读汇总见 [results/training_summary.json](results/training_summary.json)，原始训练日志已归档在 [results/](results/)。
 
-### 方案一：单轮模式（`pi_shop_single_turn`）
+### 方案一全量对比：veRL vs Slime 截词表（`vocab49k`, `official_test_200.jsonl`, `k=1`）
+
+同硬件 **NVIDIA RTX PRO 6000 Blackwell 96GB**、同 420 条教师轨迹（`teacher_sft_512`）、同 500 题在线 RL（`rl_500.jsonl`, 100 steps × 5 × 4 = 2,000 rollouts）实测结果（完整分析与消融归因见 [docs/VERL_VS_SLIME_VOCAB49K.md](docs/VERL_VS_SLIME_VOCAB49K.md)，原始评测 JSON/日志归档在 [results/vocab49k_benchmark/](results/vocab49k_benchmark/)）：
+
+| 实验 | 框架 | 词表 | 评测 `keep` | `r_loose` | `r_hard` | **`r_success`** | `right_product` | `r_option` | `done_rate` | 训练耗时 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `sft_base_vocab49k_1ep` | Slime | 49k | 3 | 0.5334 | 0.2176 | 17.5% | 32.5% | 0.2608 | 99.0% | 21.8m |
+| `verl_sft_vocab49k_1ep` | veRL | 49k | 0 | **0.6033** | **0.2857** | **25.0%** | **44.0%** | **0.3133** | 94.0% | **6.2m** |
+| `verl_sft_vocab49k_3ep` | veRL | 49k | 0 | 0.6069 | 0.4137 | 38.5% | 47.5% | 0.4433 | 80.0% | 12.1m |
+| `gspo_vocab49k` (100步) | Slime | 49k | 3 | 0.7003 | 0.3974 | 35.0% | 52.0% | 0.4100 | 96.5% | 161.3m |
+| `author_grpo` (100步) | Slime | 248k | 3 | 0.7168 | 0.4404 | 40.0% | 54.0% | 0.4533 | 95.5% | — |
+| **`verl_grpo_vocab49k` (100步)** | **veRL** | **49k** | **0** | **0.7896** | **0.5657** | **53.0%** | **62.5%** | **0.5933** | **98.5%** | **39.3m** |
+| **`verl_grpo_vocab49k` (交叉验证)** | **veRL** | **49k** | **3** | **0.7977** | **0.5667** | **53.0%** | **62.0%** | **0.5892** | **98.5%** | *(同权重)* |
+
+### 方案一：单轮模式基础冒烟验证（`pi_shop_single_turn`）
 
 | 阶段 | 配置摘要 | 核心指标 | 显存峰值 / 耗时 |
 | :--- | :--- | :--- | :--- |
@@ -184,4 +198,5 @@ TOTAL_STEPS=4 bash scripts/run_grpo_multiturn.sh
 ## 延伸阅读
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：Slime vs veRL 迁移对比、TITO 增量 Token 流与三方防泄露设计。
+- [docs/VERL_VS_SLIME_VOCAB49K.md](docs/VERL_VS_SLIME_VOCAB49K.md)：`vocab49k` 全量 SFT + 100 步 GRPO 与 Slime 基线的 200 题官方评测对比及 96GB 显存调优实测。
 - [docs/ISSUES_AND_SOLUTIONS.md](docs/ISSUES_AND_SOLUTIONS.md)：本次从零迁移并跑通双方案期间遇到的 **14 项真实问题与完整根因/修复记录**。

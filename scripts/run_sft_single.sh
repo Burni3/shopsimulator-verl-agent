@@ -19,6 +19,19 @@ MICRO_BATCH_SIZE="${MICRO_BATCH_SIZE:-1}"
 LR="${LR:-2e-5}"
 LORA_RANK="${LORA_RANK:-0}"
 
+GPU_MIB="$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -n 1 | tr -d ' ' || echo 0)"
+# Qwen3.5 GatedDeltaNet linear-attn activations exceed 95GB on 16k-token trajectories without grad_ckpt.
+# On >=70GB GPUs, keep grad_ckpt=true and pack up to 3x MAX_LENGTH tokens per micro-batch (~60-75GB VRAM, fast & OOM-safe).
+GRAD_CKPT="${GRAD_CKPT:-true}"
+if [ -z "${MAX_TOKEN_LEN_PER_GPU:-}" ]; then
+  if [ "${GPU_MIB:-0}" -ge 70000 ]; then
+    MAX_TOKEN_LEN_PER_GPU=$((MAX_LENGTH * 3))
+  else
+    MAX_TOKEN_LEN_PER_GPU="${MAX_LENGTH}"
+  fi
+fi
+echo "SFT_MEM_PROFILE: gpu_mib=${GPU_MIB} grad_ckpt=${GRAD_CKPT} max_token_len_per_gpu=${MAX_TOKEN_LEN_PER_GPU}"
+
 mkdir -p "${SAVE_DIR}"
 export PYTHONUNBUFFERED=1
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
@@ -40,7 +53,7 @@ fi
   data.custom_cls.name=ShopMultiTurnSFTDataset \
   data.pad_mode=no_padding \
   data.max_length="${MAX_LENGTH}" \
-  data.max_token_len_per_gpu="${MAX_LENGTH}" \
+  data.max_token_len_per_gpu="${MAX_TOKEN_LEN_PER_GPU}" \
   data.truncation=right \
   data.use_dynamic_bsz=true \
   data.train_batch_size="${BATCH_SIZE}" \
@@ -48,7 +61,7 @@ fi
   data.num_workers=2 \
   model.path="${MODEL_PATH}" \
   model.trust_remote_code=true \
-  model.enable_gradient_checkpointing=true \
+  model.enable_gradient_checkpointing="${GRAD_CKPT}" \
   model.use_remove_padding=false \
   engine=fsdp \
   engine.model_dtype=bf16 \
