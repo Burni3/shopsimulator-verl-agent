@@ -1,0 +1,364 @@
+=== [SFT-1ep] Strict 1-Epoch High-VRAM Packed (GRAD_CKPT=true, MAX_TOKEN_LEN_PER_GPU=49152) ===
+SFT_MEM_PROFILE: gpu_mib=97887 grad_ckpt=true max_token_len_per_gpu=49152
+/content/pi-slime-work/verl/verl/workers/engine/__init__.py:32: UserWarning: torchtitan engine is not available: ModuleNotFoundError("No module named 'torchtitan'")
+  warnings.warn(f"torchtitan engine is not available: {e!r}", stacklevel=1)
+/content/pi-slime-work/verl/verl/workers/engine/__init__.py:41: UserWarning: veomni engine is not available: ModuleNotFoundError("No module named 'veomni'")
+  warnings.warn(f"veomni engine is not available: {e!r}", stacklevel=1)
+/content/pi-slime-work/verl/verl/workers/engine/__init__.py:50: UserWarning: automodel engine is not available: ModuleNotFoundError("No module named 'nemo_automodel'")
+  warnings.warn(f"automodel engine is not available: {e!r}", stacklevel=1)
+/content/pi-slime-work/micromamba/envs/slime/lib/python3.12/site-packages/transformers/utils/import_utils.py:1055: FutureWarning: `is_flash_attn_greater_or_equal_2_10` is deprecated and will be removed in v5.8. Please use `is_flash_attn_greater_or_equal(library_version='2.1.0')` instead if needed.
+  warnings.warn(
+dataset len: 371
+dataset len: 41
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]Loading weights: 100%|██████████| 617/617 [00:00<00:00, 14538.60it/s]
+Monkey patch Qwen3_5ForConditionalGeneration model forward
+Skipping monkey patch for Qwen3_5ForConditionalGeneration as use_fused_kernels is False
+Qwen3_5ForConditionalGeneration contains 1.81B parameters
+Before FSDP, memory allocated (GB): 0.00, memory reserved (GB): 0.00, device memory used/total (GB): 0.63/94.97
+/content/pi-slime-work/micromamba/envs/slime/lib/python3.12/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:478: UserWarning: FSDP is switching to use `NO_SHARD` instead of ShardingStrategy.FULL_SHARD since the world size is 1.
+  _init_core_state(
+NCCL version 2.28.9+cuda12.9
+/content/pi-slime-work/verl/verl/workers/engine/fsdp/transformer_impl.py:499: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+  FSDP.set_state_dict_type(
+After FSDP, memory allocated (GB): 3.36, memory reserved (GB): 3.67, device memory used/total (GB): 4.84/94.97
+Total steps: 92, num_warmup_steps: 4
+{'model': {'_target_': 'verl.workers.config.HFModelConfig', 'path': '/content/pi-slime-work/models/qwen35_2b_base_vocab49k_hf', 'hf_config_path': None, 'tokenizer_path': None, 'use_shm': False, 'trust_remote_code': True, 'custom_chat_template': None, 'external_lib': None, 'override_config': {}, 'enable_gradient_checkpointing': True, 'enable_activation_offload': False, 'use_remove_padding': False, 'lora_rank': 0, 'lora_alpha': 16, 'target_modules': 'all-linear', 'exclude_modules': None, 'lora_adapter_path': None, 'use_liger': False, 'use_fused_kernels': False, 'fused_kernel_options': {'impl_backend': 'auto'}, 'tiled_mlp': {'enabled': False, 'num_shards': 4}, 'mtp': {'_target_': 'verl.workers.config.MtpConfig', 'enable': False, 'enable_train': False, 'enable_rollout': False, 'detach_encoder': False, 'mtp_loss_scaling_factor': 0.1, 'speculative_algorithm': 'EAGLE', 'speculative_num_steps': 3, 'speculative_eagle_topk': 1, 'speculative_num_draft_tokens': 4, 'method': 'mtp', 'num_speculative_tokens': 1}, 'lora': {'type': 'lora', 'merge': False, 'resync_base': False, 'rank': 0, 'alpha': 32, 'dropout': 0.0, 'target_modules': ['linear_qkv', 'linear_proj', 'linear_fc1', 'linear_fc2'], 'exclude_modules': [], 'dropout_position': 'pre', 'lora_A_init_method': 'xavier', 'lora_B_init_method': 'zero', 'normalize_moe_lora': False, 'share_expert_adapters': True, 'experts_shared_outer_loras': False, 'lora_plus_ratio': 1.0, 'a2a_experimental': False, 'dtype': None, 'adapter_path': None, 'freeze_vision_model': True, 'freeze_vision_projection': True, 'freeze_language_model': True, 'enable_tower_connector_lora': True}}, 'engine': {'_target_': 'verl.workers.config.FSDPEngineConfig', 'wrap_policy': {'min_num_params': 0}, 'param_offload': False, 'optimizer_offload': False, 'offload_policy': False, 'reshard_after_forward': True, 'fsdp_size': -1, 'forward_prefetch': False, 'model_dtype': 'bf16', 'use_orig_params': False, 'seed': 42, 'full_determinism': False, 'batch_invariant': False, 'ulysses_sequence_parallel_size': 1, 'entropy_from_logits_with_chunking': False, 'entropy_from_logits_chunk_size': 2048, 'use_torch_compile': True, 'entropy_checkpointing': False, 'use_no_sync_for_gradient_accumulation': False, 'pad_to_length': False, 'pad_to_length_bucket': 1024, 'forward_only': False, 'strategy': 'fsdp', 'dtype': 'bfloat16', 'turbo_config': {'distributed': {'fully_shard_parallel_size': 16, 'tensor_parallel_size': 1, 'expert_parallel_size': 1, 'expert_fully_shard_parallel_size': 1, 'ulysses_parallel_size': 1, 'fsdp_plan': {'param_dtype': 'bf16', 'reduce_dtype': 'fp32', 'output_dtype': 'bf16', 'fsdp_implementation': 'native', 'num_to_forward_prefetch': 1, 'num_to_backward_prefetch': 1}}}}, 'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig', 'optimizer': 'AdamW', 'optimizer_impl': 'torch.optim', 'lr': 2e-05, 'lr_warmup_steps_ratio': 0.05, 'total_training_steps': -1, 'weight_decay': 0.01, 'lr_warmup_steps': -1, 'betas': [0.9, 0.999], 'clip_grad': 1.0, 'min_lr_ratio': 0.0, 'num_cycles': 0.5, 'lr_scheduler_type': 'constant', 'zero_indexed_step': True, 'warmup_style': None, 'override_optimizer_config': None}, 'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig', 'tool': 'torch', 'enable': False, 'all_ranks': False, 'ranks': [], 'save_path': 'outputs/profile', 'relocate_results': False, 'finish_hook_cmd': None, 'finish_hook_all_ranks': False, 'finish_hook_ranks': [], 'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig', 'contents': [], 'level': 'level0', 'analysis': True, 'discrete': False, 'profile_token_start': None, 'profile_token_end': None, 'schedule': {'_target_': 'verl.utils.profiler.config.TorchProfilerScheduleConfig', 'skip_first': 0, 'wait': 0, 'warmup': 0, 'active': 0, 'repeat': 0}, 'name': 'npu'}, 'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig', 'discrete': '${oc.select:global_profiler.global_tool_config.nsys.discrete}', 'name': 'nsight'}, 'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig', 'contents': [], 'discrete': False, 'profile_token_start': None, 'profile_token_end': None, 'schedule': {'_target_': 'verl.utils.profiler.config.TorchProfilerScheduleConfig', 'skip_first': 0, 'wait': 0, 'warmup': 0, 'active': 0, 'repeat': 0}, 'name': 'torch'}, 'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig', 'trace_alloc_max_entries': '${oc.select:global_profiler.global_tool_config.torch_memory.trace_alloc_max_entries,100000}', 'stack_depth': '${oc.select:global_profiler.global_tool_config.torch_memory.stack_depth,32}', 'memory_snapshot_num_steps': '${oc.select:global_profiler.global_tool_config.torch_memory.memory_snapshot_num_steps,1}', 'name': 'torch_memory'}, 'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig', 'config_path': '${oc.select:global_profiler.global_tool_config.precision_debugger.config_path,null}', 'steps': None, 'stages': '${oc.select:global_profiler.global_tool_config.precision_debugger.stages,null}', 'name': 'precision_debugger'}}}, 'data': {'train_batch_size': 4, 'micro_batch_size_per_gpu': 1, 'max_token_len_per_gpu': 49152, 'use_dynamic_bsz': True, 'train_files': '/content/verl_data/v49k_sft/train.parquet', 'val_files': '/content/verl_data/v49k_sft/val.parquet', 'train_max_samples': -1, 'val_max_samples': -1, 'messages_key': 'messages', 'tools_key': 'tools', 'enable_thinking_key': 'enable_thinking', 'enable_thinking_default': None, 'pad_mode': 'no_padding', 'max_length': 16384, 'truncation': 'right', 'balance_dp_token': False, 'custom_cls': {'path': '/content/pi-verl-shopsimulator/pi_verl_shop/sft_dataset.py', 'name': 'ShopMultiTurnSFTDataset'}, 'use_shm': False, 'apply_chat_template_kwargs': {}, 'num_workers': 2, 'ignore_input_ids_mismatch': True}, 'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig', 'save_contents': ['hf_model'], 'load_contents': '${checkpoint.save_contents}'}, 'trainer': {'default_local_dir': '/content/verl_runs/sft_vocab49k_1ep', 'default_hdfs_dir': None, 'project_name': 'pi-verl-shopsimulator', 'experiment_name': 'sft_single_turn', 'total_epochs': 1, 'total_training_steps': None, 'logger': ['console'], 'seed': 1, 'save_freq': 999999, 'test_freq': 999999, 'max_ckpt_to_keep': None, 'balance_batch': True, 'resume_mode': 'disable', 'resume_from_path': None, 'device': 'cuda', 'nnodes': 1, 'n_gpus_per_node': 1, 'profile_interval': [-1, -1]}}
+Epoch 1/1:   0%|          | 0/92 [00:00<?, ?it/s][rank0]:W1201 13:25:49.228000 101587 pi-slime-work/micromamba/envs/slime/lib/python3.12/site-packages/torch/fx/_symbolic_trace.py:53] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+/content/pi-slime-work/micromamba/envs/slime/lib/python3.12/site-packages/torch/autograd/graph.py:869: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+step:1 - perf/max_memory_allocated_gb:16.83143186569214 - perf/max_memory_reserved_gb:18.740234375 - perf/cpu_memory_used_gb:8.521419525146484 - train/loss:0.20102272927761078 - train/grad_norm:17.875 - train/lr:5e-06 - train/mfu:0.0 - train/global_tokens:18965 - train/total_tokens(B):1.8965e-05
+Epoch 1/1:   1%|          | 1/92 [00:03<04:44,  3.12s/it]step:2 - perf/max_memory_allocated_gb:17.387107372283936 - perf/max_memory_reserved_gb:21.884765625 - perf/cpu_memory_used_gb:8.532768249511719 - train/loss:0.21265903115272522 - train/grad_norm:26.0 - train/lr:1e-05 - train/mfu:0.0 - train/global_tokens:14562 - train/total_tokens(B):3.3527e-05
+Epoch 1/1:   2%|▏         | 2/92 [00:04<03:18,  2.21s/it]step:3 - perf/max_memory_allocated_gb:21.88288927078247 - perf/max_memory_reserved_gb:26.416015625 - perf/cpu_memory_used_gb:8.609413146972656 - train/loss:0.1916080117225647 - train/grad_norm:8.125 - train/lr:1.5000000000000002e-05 - train/mfu:0.0 - train/global_tokens:23335 - train/total_tokens(B):5.6862e-05
+Epoch 1/1:   3%|▎         | 3/92 [00:24<14:52, 10.03s/it]step:4 - perf/max_memory_allocated_gb:21.88288927078247 - perf/max_memory_reserved_gb:26.416015625 - perf/cpu_memory_used_gb:8.611320495605469 - train/loss:0.12218455225229263 - train/grad_norm:9.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15435 - train/total_tokens(B):7.2297e-05
+Epoch 1/1:   4%|▍         | 4/92 [00:25<09:55,  6.76s/it]step:5 - perf/max_memory_allocated_gb:21.88288927078247 - perf/max_memory_reserved_gb:26.416015625 - perf/cpu_memory_used_gb:8.616580963134766 - train/loss:0.16243308782577515 - train/grad_norm:9.75 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21861 - train/total_tokens(B):9.4158e-05
+Epoch 1/1:   5%|▌         | 5/92 [00:28<07:28,  5.15s/it]step:6 - perf/max_memory_allocated_gb:26.85047435760498 - perf/max_memory_reserved_gb:31.435546875 - perf/cpu_memory_used_gb:8.65903091430664 - train/loss:0.13640424609184265 - train/grad_norm:5.1875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:28450 - train/total_tokens(B):0.000122608
+Epoch 1/1:   7%|▋         | 6/92 [00:48<14:57, 10.43s/it]step:7 - perf/max_memory_allocated_gb:26.85047435760498 - perf/max_memory_reserved_gb:31.435546875 - perf/cpu_memory_used_gb:8.661811828613281 - train/loss:0.15518055856227875 - train/grad_norm:6.5625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15240 - train/total_tokens(B):0.000137848
+Epoch 1/1:   8%|▊         | 7/92 [00:50<10:48,  7.63s/it]step:8 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.709636688232422 - train/loss:0.09219326078891754 - train/grad_norm:3.921875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23431 - train/total_tokens(B):0.000161279
+Epoch 1/1:   9%|▊         | 8/92 [01:11<16:45, 11.97s/it]step:9 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.742733001708984 - train/loss:0.126774862408638 - train/grad_norm:4.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:24970 - train/total_tokens(B):0.000186249
+Epoch 1/1:  10%|▉         | 9/92 [01:33<20:32, 14.85s/it]step:10 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.743694305419922 - train/loss:0.1528327614068985 - train/grad_norm:5.40625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14812 - train/total_tokens(B):0.000201061
+Epoch 1/1:  11%|█         | 10/92 [01:34<14:45, 10.79s/it]step:11 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.74838638305664 - train/loss:0.12948647141456604 - train/grad_norm:4.34375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23365 - train/total_tokens(B):0.000224426
+Epoch 1/1:  12%|█▏        | 11/92 [01:38<11:30,  8.52s/it]step:12 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.750885009765625 - train/loss:0.11979510635137558 - train/grad_norm:5.90625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13890 - train/total_tokens(B):0.000238316
+Epoch 1/1:  13%|█▎        | 12/92 [01:39<08:30,  6.38s/it]step:13 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.978515625 - perf/cpu_memory_used_gb:8.752693176269531 - train/loss:0.14734132587909698 - train/grad_norm:6.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:16805 - train/total_tokens(B):0.000255121
+Epoch 1/1:  14%|█▍        | 13/92 [01:41<06:36,  5.02s/it]step:14 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.982421875 - perf/cpu_memory_used_gb:8.95473861694336 - train/loss:0.12045984715223312 - train/grad_norm:5.0 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:12481 - train/total_tokens(B):0.000267602
+Epoch 1/1:  15%|█▌        | 14/92 [01:43<05:10,  3.99s/it]step:15 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.982421875 - perf/cpu_memory_used_gb:8.9554443359375 - train/loss:0.12905052304267883 - train/grad_norm:4.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13280 - train/total_tokens(B):0.000280882
+Epoch 1/1:  16%|█▋        | 15/92 [01:44<04:01,  3.13s/it]step:16 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.982421875 - perf/cpu_memory_used_gb:8.95736312866211 - train/loss:0.13072702288627625 - train/grad_norm:5.21875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:11835 - train/total_tokens(B):0.000292717
+Epoch 1/1:  17%|█▋        | 16/92 [01:45<03:11,  2.52s/it]step:17 - perf/max_memory_allocated_gb:28.374820232391357 - perf/max_memory_reserved_gb:32.982421875 - perf/cpu_memory_used_gb:8.958072662353516 - train/loss:0.13546305894851685 - train/grad_norm:4.6875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20445 - train/total_tokens(B):0.000313162
+Epoch 1/1:  18%|█▊        | 17/92 [01:47<03:03,  2.45s/it]step:18 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.974937438964844 - train/loss:0.1168176606297493 - train/grad_norm:4.34375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:24988 - train/total_tokens(B):0.00033815
+Epoch 1/1:  20%|█▉        | 18/92 [01:51<03:36,  2.93s/it]step:19 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.9765625 - train/loss:0.061986904591321945 - train/grad_norm:3.328125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13188 - train/total_tokens(B):0.000351338
+Epoch 1/1:  21%|██        | 19/92 [01:53<03:05,  2.54s/it]step:20 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.977283477783203 - train/loss:0.07293633371591568 - train/grad_norm:3.5625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:11652 - train/total_tokens(B):0.00036299
+Epoch 1/1:  22%|██▏       | 20/92 [01:54<02:34,  2.15s/it]step:21 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.981849670410156 - train/loss:0.11116963624954224 - train/grad_norm:4.46875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:18460 - train/total_tokens(B):0.00038145
+Epoch 1/1:  23%|██▎       | 21/92 [01:56<02:31,  2.14s/it]step:22 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.9830322265625 - train/loss:0.08581412583589554 - train/grad_norm:3.9375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14221 - train/total_tokens(B):0.000395671
+Epoch 1/1:  24%|██▍       | 22/92 [01:58<02:21,  2.02s/it]step:23 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.974842071533203 - train/loss:0.14866331219673157 - train/grad_norm:4.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22303 - train/total_tokens(B):0.000417974
+Epoch 1/1:  25%|██▌       | 23/92 [02:00<02:29,  2.16s/it]step:24 - perf/max_memory_allocated_gb:28.99599552154541 - perf/max_memory_reserved_gb:33.626953125 - perf/cpu_memory_used_gb:8.985382080078125 - train/loss:0.13073554635047913 - train/grad_norm:4.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20207 - train/total_tokens(B):0.000438181
+Epoch 1/1:  26%|██▌       | 24/92 [02:03<02:33,  2.26s/it]step:25 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:8.992881774902344 - train/loss:0.1774924099445343 - train/grad_norm:4.96875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:32864 - train/total_tokens(B):0.000471045
+Epoch 1/1:  27%|██▋       | 25/92 [02:25<09:08,  8.19s/it]step:26 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.038421630859375 - train/loss:0.11740314960479736 - train/grad_norm:4.6875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20649 - train/total_tokens(B):0.000491694
+Epoch 1/1:  28%|██▊       | 26/92 [02:46<13:09, 11.96s/it]step:27 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.068706512451172 - train/loss:0.12380880117416382 - train/grad_norm:4.15625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23044 - train/total_tokens(B):0.000514738
+Epoch 1/1:  29%|██▉       | 27/92 [03:06<15:39, 14.45s/it]step:28 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.06924819946289 - train/loss:0.13947217166423798 - train/grad_norm:4.625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22050 - train/total_tokens(B):0.000536788
+Epoch 1/1:  30%|███       | 28/92 [03:09<11:37, 10.90s/it]step:29 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.073047637939453 - train/loss:0.14858512580394745 - train/grad_norm:4.59375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:32424 - train/total_tokens(B):0.000569212
+Epoch 1/1:  32%|███▏      | 29/92 [03:13<09:17,  8.85s/it]step:30 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.06991195678711 - train/loss:0.09086237847805023 - train/grad_norm:4.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13364 - train/total_tokens(B):0.000582576
+Epoch 1/1:  33%|███▎      | 30/92 [03:14<06:50,  6.63s/it]step:31 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.071117401123047 - train/loss:0.1363147795200348 - train/grad_norm:4.53125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:17241 - train/total_tokens(B):0.000599817
+Epoch 1/1:  34%|███▎      | 31/92 [03:16<05:22,  5.29s/it]step:32 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.076152801513672 - train/loss:0.13046269118785858 - train/grad_norm:4.125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21607 - train/total_tokens(B):0.000621424
+Epoch 1/1:  35%|███▍      | 32/92 [03:19<04:37,  4.63s/it]step:33 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.073074340820312 - train/loss:0.0986560508608818 - train/grad_norm:4.21875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:17175 - train/total_tokens(B):0.000638599
+Epoch 1/1:  36%|███▌      | 33/92 [03:22<03:50,  3.91s/it]step:34 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.073001861572266 - train/loss:0.08435465395450592 - train/grad_norm:4.25 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13970 - train/total_tokens(B):0.000652569
+Epoch 1/1:  37%|███▋      | 34/92 [03:23<03:00,  3.11s/it]step:35 - perf/max_memory_allocated_gb:30.054598331451416 - perf/max_memory_reserved_gb:34.681640625 - perf/cpu_memory_used_gb:9.076133728027344 - train/loss:0.11485610157251358 - train/grad_norm:6.34375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20459 - train/total_tokens(B):0.000673028
+Epoch 1/1:  38%|███▊      | 35/92 [03:26<02:57,  3.12s/it]step:36 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.079692840576172 - train/loss:0.15586262941360474 - train/grad_norm:3.921875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:32781 - train/total_tokens(B):0.000705809
+Epoch 1/1:  39%|███▉      | 36/92 [03:30<03:14,  3.48s/it]step:37 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.079933166503906 - train/loss:0.1254211664199829 - train/grad_norm:5.03125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15615 - train/total_tokens(B):0.000721424
+Epoch 1/1:  40%|████      | 37/92 [03:32<02:46,  3.02s/it]step:38 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.081607818603516 - train/loss:0.13703833520412445 - train/grad_norm:4.28125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14690 - train/total_tokens(B):0.000736114
+Epoch 1/1:  41%|████▏     | 38/92 [03:34<02:21,  2.62s/it]step:39 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.088092803955078 - train/loss:0.11599388718605042 - train/grad_norm:2.921875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:34352 - train/total_tokens(B):0.000770466
+Epoch 1/1:  42%|████▏     | 39/92 [03:38<02:44,  3.10s/it]step:40 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.086746215820312 - train/loss:0.10070659965276718 - train/grad_norm:3.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15159 - train/total_tokens(B):0.000785625
+Epoch 1/1:  43%|████▎     | 40/92 [03:40<02:15,  2.60s/it]step:41 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.091510772705078 - train/loss:0.09215319156646729 - train/grad_norm:3.53125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22630 - train/total_tokens(B):0.000808255
+Epoch 1/1:  45%|████▍     | 41/92 [03:43<02:19,  2.74s/it]step:42 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.093631744384766 - train/loss:0.09432860463857651 - train/grad_norm:2.875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22378 - train/total_tokens(B):0.000830633
+Epoch 1/1:  46%|████▌     | 42/92 [03:46<02:27,  2.95s/it]step:43 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096023559570312 - train/loss:0.09057807177305222 - train/grad_norm:3.6875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:18004 - train/total_tokens(B):0.000848637
+Epoch 1/1:  47%|████▋     | 43/92 [03:48<02:10,  2.67s/it]step:44 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.088245391845703 - train/loss:0.12959767878055573 - train/grad_norm:3.875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21693 - train/total_tokens(B):0.00087033
+Epoch 1/1:  48%|████▊     | 44/92 [03:52<02:20,  2.94s/it]step:45 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.089176177978516 - train/loss:0.17924518883228302 - train/grad_norm:5.0625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21695 - train/total_tokens(B):0.000892025
+Epoch 1/1:  49%|████▉     | 45/92 [03:55<02:29,  3.18s/it]step:46 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.094207763671875 - train/loss:0.11815103143453598 - train/grad_norm:4.46875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14499 - train/total_tokens(B):0.000906524
+Epoch 1/1:  50%|█████     | 46/92 [03:57<02:04,  2.70s/it]step:47 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.089900970458984 - train/loss:0.125856414437294 - train/grad_norm:5.65625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:16435 - train/total_tokens(B):0.000922959
+Epoch 1/1:  51%|█████     | 47/92 [03:59<01:50,  2.45s/it]step:48 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.086410522460938 - train/loss:0.0955171138048172 - train/grad_norm:5.1875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13844 - train/total_tokens(B):0.000936803
+Epoch 1/1:  52%|█████▏    | 48/92 [04:00<01:32,  2.11s/it]step:49 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.087173461914062 - train/loss:0.11417563259601593 - train/grad_norm:4.28125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15882 - train/total_tokens(B):0.000952685
+Epoch 1/1:  53%|█████▎    | 49/92 [04:03<01:33,  2.18s/it]step:50 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.08834457397461 - train/loss:0.11776020377874374 - train/grad_norm:4.21875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14369 - train/total_tokens(B):0.000967054
+Epoch 1/1:  54%|█████▍    | 50/92 [04:04<01:25,  2.03s/it]step:51 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.093379974365234 - train/loss:0.1018373966217041 - train/grad_norm:3.765625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21023 - train/total_tokens(B):0.000988077
+Epoch 1/1:  55%|█████▌    | 51/92 [04:07<01:28,  2.17s/it]step:52 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096687316894531 - train/loss:0.3085271418094635 - train/grad_norm:5.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:17003 - train/total_tokens(B):0.00100508
+Epoch 1/1:  57%|█████▋    | 52/92 [04:09<01:23,  2.09s/it]step:53 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.104915618896484 - train/loss:0.11841011792421341 - train/grad_norm:3.421875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:18378 - train/total_tokens(B):0.001023458
+Epoch 1/1:  58%|█████▊    | 53/92 [04:11<01:24,  2.18s/it]step:54 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.099929809570312 - train/loss:0.11917810142040253 - train/grad_norm:3.84375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:19134 - train/total_tokens(B):0.001042592
+Epoch 1/1:  59%|█████▊    | 54/92 [04:13<01:26,  2.28s/it]step:55 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.101585388183594 - train/loss:0.117729052901268 - train/grad_norm:3.65625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23135 - train/total_tokens(B):0.001065727
+Epoch 1/1:  60%|█████▉    | 55/92 [04:17<01:42,  2.77s/it]step:56 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.106376647949219 - train/loss:0.13887009024620056 - train/grad_norm:3.46875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:30078 - train/total_tokens(B):0.001095805
+Epoch 1/1:  61%|██████    | 56/92 [04:22<01:54,  3.19s/it]step:57 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.113975524902344 - train/loss:0.12676221132278442 - train/grad_norm:2.921875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:25794 - train/total_tokens(B):0.001121599
+Epoch 1/1:  62%|██████▏   | 57/92 [04:26<02:01,  3.46s/it]step:58 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.120098114013672 - train/loss:0.1597202718257904 - train/grad_norm:4.1875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22295 - train/total_tokens(B):0.001143894
+Epoch 1/1:  63%|██████▎   | 58/92 [04:29<01:54,  3.36s/it]step:59 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.1107177734375 - train/loss:0.1281009316444397 - train/grad_norm:3.546875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:30754 - train/total_tokens(B):0.001174648
+Epoch 1/1:  64%|██████▍   | 59/92 [04:33<01:58,  3.58s/it]step:60 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.09393310546875 - train/loss:0.1392376571893692 - train/grad_norm:3.015625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22663 - train/total_tokens(B):0.001197311
+Epoch 1/1:  65%|██████▌   | 60/92 [04:36<01:47,  3.36s/it]step:61 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.095836639404297 - train/loss:0.1227622851729393 - train/grad_norm:4.84375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:12345 - train/total_tokens(B):0.001209656
+Epoch 1/1:  66%|██████▋   | 61/92 [04:37<01:23,  2.70s/it]step:62 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096553802490234 - train/loss:0.10013389587402344 - train/grad_norm:4.46875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:11972 - train/total_tokens(B):0.001221628
+Epoch 1/1:  67%|██████▋   | 62/92 [04:38<01:07,  2.24s/it]step:63 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.098949432373047 - train/loss:0.13386960327625275 - train/grad_norm:3.9375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21356 - train/total_tokens(B):0.001242984
+Epoch 1/1:  68%|██████▊   | 63/92 [04:41<01:11,  2.48s/it]step:64 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.092365264892578 - train/loss:0.11790648102760315 - train/grad_norm:3.296875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23092 - train/total_tokens(B):0.001266076
+Epoch 1/1:  70%|██████▉   | 64/92 [04:45<01:22,  2.96s/it]step:65 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.093997955322266 - train/loss:0.09276095032691956 - train/grad_norm:3.203125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15139 - train/total_tokens(B):0.001281215
+Epoch 1/1:  71%|███████   | 65/92 [04:47<01:12,  2.69s/it]step:66 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096881866455078 - train/loss:0.12377294898033142 - train/grad_norm:5.0 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:19137 - train/total_tokens(B):0.001300352
+Epoch 1/1:  72%|███████▏  | 66/92 [04:50<01:13,  2.82s/it]step:67 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.098777770996094 - train/loss:0.09120307862758636 - train/grad_norm:2.890625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:16377 - train/total_tokens(B):0.001316729
+Epoch 1/1:  73%|███████▎  | 67/92 [04:52<01:03,  2.54s/it]step:68 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.097038269042969 - train/loss:0.11730879545211792 - train/grad_norm:3.21875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20110 - train/total_tokens(B):0.001336839
+Epoch 1/1:  74%|███████▍  | 68/92 [04:55<01:02,  2.60s/it]step:69 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.09244155883789 - train/loss:0.11634141951799393 - train/grad_norm:2.90625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:17819 - train/total_tokens(B):0.001354658
+Epoch 1/1:  75%|███████▌  | 69/92 [04:57<00:56,  2.46s/it]step:70 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.095771789550781 - train/loss:0.11948072165250778 - train/grad_norm:2.90625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:19776 - train/total_tokens(B):0.001374434
+Epoch 1/1:  76%|███████▌  | 70/92 [04:59<00:53,  2.43s/it]step:71 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096973419189453 - train/loss:0.1231219545006752 - train/grad_norm:3.828125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23228 - train/total_tokens(B):0.001397662
+Epoch 1/1:  77%|███████▋  | 71/92 [05:02<00:49,  2.35s/it]step:72 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.093818664550781 - train/loss:0.13358326256275177 - train/grad_norm:3.1875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23213 - train/total_tokens(B):0.001420875
+Epoch 1/1:  78%|███████▊  | 72/92 [05:04<00:47,  2.36s/it]step:73 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.095420837402344 - train/loss:0.12994898855686188 - train/grad_norm:3.296875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21034 - train/total_tokens(B):0.001441909
+Epoch 1/1:  79%|███████▉  | 73/92 [05:06<00:42,  2.25s/it]step:74 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.097286224365234 - train/loss:0.14302924275398254 - train/grad_norm:4.8125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:20114 - train/total_tokens(B):0.001462023
+Epoch 1/1:  80%|████████  | 74/92 [05:08<00:41,  2.30s/it]step:75 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.099201202392578 - train/loss:0.07107964158058167 - train/grad_norm:3.71875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:12044 - train/total_tokens(B):0.001474067
+Epoch 1/1:  82%|████████▏ | 75/92 [05:10<00:33,  1.96s/it]step:76 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.10184097290039 - train/loss:0.105300672352314 - train/grad_norm:4.90625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14623 - train/total_tokens(B):0.00148869
+Epoch 1/1:  83%|████████▎ | 76/92 [05:11<00:29,  1.87s/it]step:77 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.104190826416016 - train/loss:0.11947393417358398 - train/grad_norm:3.734375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13936 - train/total_tokens(B):0.001502626
+Epoch 1/1:  84%|████████▎ | 77/92 [05:13<00:26,  1.74s/it]step:78 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.105632781982422 - train/loss:0.10868705064058304 - train/grad_norm:4.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:12554 - train/total_tokens(B):0.00151518
+Epoch 1/1:  85%|████████▍ | 78/92 [05:14<00:23,  1.68s/it]step:79 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.098945617675781 - train/loss:0.09214186668395996 - train/grad_norm:3.59375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22987 - train/total_tokens(B):0.001538167
+Epoch 1/1:  86%|████████▌ | 79/92 [05:18<00:31,  2.45s/it]step:80 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.102043151855469 - train/loss:0.11194466799497604 - train/grad_norm:3.890625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23021 - train/total_tokens(B):0.001561188
+Epoch 1/1:  87%|████████▋ | 80/92 [05:22<00:32,  2.68s/it]step:81 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.10634994506836 - train/loss:0.12022519111633301 - train/grad_norm:3.90625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:15009 - train/total_tokens(B):0.001576197
+Epoch 1/1:  88%|████████▊ | 81/92 [05:23<00:26,  2.41s/it]step:82 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.107307434082031 - train/loss:0.09939516335725784 - train/grad_norm:5.28125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13520 - train/total_tokens(B):0.001589717
+Epoch 1/1:  89%|████████▉ | 82/92 [05:25<00:20,  2.07s/it]step:83 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.108505249023438 - train/loss:0.08215593546628952 - train/grad_norm:3.4375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:13444 - train/total_tokens(B):0.001603161
+Epoch 1/1:  90%|█████████ | 83/92 [05:26<00:17,  1.95s/it]step:84 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.094249725341797 - train/loss:0.06362991034984589 - train/grad_norm:2.046875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:23038 - train/total_tokens(B):0.001626199
+Epoch 1/1:  91%|█████████▏| 84/92 [05:30<00:20,  2.55s/it]step:85 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096088409423828 - train/loss:0.07378655672073364 - train/grad_norm:3.46875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:14797 - train/total_tokens(B):0.001640996
+Epoch 1/1:  92%|█████████▏| 85/92 [05:33<00:17,  2.43s/it]step:86 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.096328735351562 - train/loss:0.09898726642131805 - train/grad_norm:3.390625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:16332 - train/total_tokens(B):0.001657328
+Epoch 1/1:  93%|█████████▎| 86/92 [05:34<00:13,  2.26s/it]step:87 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.09939956665039 - train/loss:0.10939352959394455 - train/grad_norm:2.609375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:26392 - train/total_tokens(B):0.00168372
+Epoch 1/1:  95%|█████████▍| 87/92 [05:37<00:11,  2.38s/it]step:88 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.106098175048828 - train/loss:0.12157951295375824 - train/grad_norm:3.640625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:22953 - train/total_tokens(B):0.001706673
+Epoch 1/1:  96%|█████████▌| 88/92 [05:39<00:09,  2.36s/it]step:89 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.106578826904297 - train/loss:0.13603465259075165 - train/grad_norm:3.546875 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:18209 - train/total_tokens(B):0.001724882
+Epoch 1/1:  97%|█████████▋| 89/92 [05:42<00:07,  2.38s/it]step:90 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.108711242675781 - train/loss:0.09385445713996887 - train/grad_norm:2.859375 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:21901 - train/total_tokens(B):0.001746783
+Epoch 1/1:  98%|█████████▊| 90/92 [05:45<00:05,  2.60s/it]step:91 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.105384826660156 - train/loss:0.1202753409743309 - train/grad_norm:3.03125 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:18913 - train/total_tokens(B):0.001765696
+Epoch 1/1:  99%|█████████▉| 91/92 [05:47<00:02,  2.39s/it]step:92 - perf/max_memory_allocated_gb:30.63851308822632 - perf/max_memory_reserved_gb:35.267578125 - perf/cpu_memory_used_gb:9.107284545898438 - train/loss:0.09325910359621048 - train/grad_norm:3.40625 - train/lr:2e-05 - train/mfu:0.0 - train/global_tokens:17373 - train/total_tokens(B):0.001783069
+step:92 - val/loss:0.10212242603302002
+Saving checkpoint to: /content/verl_runs/sft_vocab49k_1ep/global_step_92
+[2026-12-01 13:31:43,720][/content/pi-slime-work/verl/verl/utils/transformers_compat.py][WARNING] - Saved no generation_config.json to /content/verl_runs/sft_vocab49k_1ep/global_step_92/huggingface: /content/pi-slime-work/models/qwen35_2b_base_vocab49k_hf does not appear to have a file named generation_config.json. Checkout 'https://huggingface.co//content/pi-slime-work/models/qwen35_2b_base_vocab49k_hf/tree/main' for available files.
+[2026-12-01 13:31:43,938][/content/pi-slime-work/verl/verl/utils/checkpoint/fsdp_checkpoint_manager.py][INFO] - [Rank 0] Saved model config and tokenizer class to /content/verl_runs/sft_vocab49k_1ep/global_step_92/huggingface
+/content/pi-slime-work/micromamba/envs/slime/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: UserWarning: When using ``NO_SHARD`` for ``ShardingStrategy``, full_state_dict will be returned.
+  return func(*args, **kwargs)
+[2026-12-01 13:31:46,136][/content/pi-slime-work/verl/verl/utils/checkpoint/fsdp_checkpoint_manager.py][INFO] - [Rank 0] Saved hf_model (617 tensors in 1 shards) to /content/verl_runs/sft_vocab49k_1ep/global_step_92/huggingface
+Saved dataloader state to: /content/verl_runs/sft_vocab49k_1ep/global_step_92/data_0.pt
+Updated checkpoint tracker: /content/verl_runs/sft_vocab49k_1ep/latest_checkpointed_iteration.txt
+Total time for train steps: 0.00s
+Final validation metrics: {'val/loss': 0.10212242603302002}
+Epoch 1/1:  99%|█████████▉| 91/92 [05:58<00:03,  3.94s/it]
+TIMING_SFT_1EP_SEC=369
+SFT1_V49K_HF=/content/verl_runs/sft_vocab49k_1ep/global_step_92/huggingface
+=== [SFT-1ep Eval] Official 200-Task Eval ===
+=== Launching SGLang eval server for /content/verl_runs/sft_vocab49k_1ep/global_step_92/huggingface on port 30000 ===
+SGLang eval server ready after 24s
+[eval:single_turn] task=782 done=True reward=0.444 shopper=0 act=4 err=None
+[eval:single_turn] task=1421 done=True reward=0.250 shopper=0 act=4 err=None
+[eval:single_turn] task=825 done=True reward=0.250 shopper=0 act=3 err=None
+[eval:single_turn] task=836 done=True reward=0.800 shopper=0 act=5 err=None
+[eval:single_turn] task=125 done=True reward=0.556 shopper=0 act=5 err=None
+[eval:single_turn] task=680 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=945 done=True reward=0.000 shopper=0 act=5 err=None
+[eval:single_turn] task=967 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=430 done=True reward=0.000 shopper=0 act=5 err=None
+[eval:single_turn] task=392 done=True reward=0.625 shopper=0 act=7 err=None
+[eval:single_turn] task=168 done=True reward=0.200 shopper=0 act=7 err=None
+[eval:single_turn] task=282 done=True reward=0.000 shopper=0 act=7 err=None
+[eval:single_turn] task=1220 done=True reward=0.875 shopper=0 act=9 err=None
+[eval:single_turn] task=88 done=True reward=0.333 shopper=0 act=8 err=None
+[eval:single_turn] task=450 done=True reward=1.000 shopper=0 act=9 err=None
+[eval:single_turn] task=45 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1292 done=True reward=0.714 shopper=0 act=4 err=None
+[eval:single_turn] task=221 done=True reward=0.667 shopper=0 act=5 err=None
+[eval:single_turn] task=643 done=True reward=0.750 shopper=0 act=4 err=None
+[eval:single_turn] task=435 done=True reward=0.125 shopper=0 act=13 err=None
+[eval:single_turn] task=860 done=True reward=0.167 shopper=0 act=6 err=None
+[eval:single_turn] task=988 done=True reward=0.143 shopper=0 act=4 err=None
+[eval:single_turn] task=734 done=True reward=0.636 shopper=0 act=7 err=None
+[eval:single_turn] task=1166 done=True reward=0.857 shopper=0 act=4 err=None
+[eval:single_turn] task=932 done=True reward=1.000 shopper=0 act=7 err=None
+[eval:single_turn] task=748 done=True reward=0.900 shopper=0 act=3 err=None
+[eval:single_turn] task=999 done=True reward=0.273 shopper=0 act=4 err=None
+[eval:single_turn] task=1070 done=True reward=1.000 shopper=0 act=6 err=None
+[eval:single_turn] task=234 done=True reward=0.800 shopper=0 act=3 err=None
+[eval:single_turn] task=921 done=True reward=0.111 shopper=0 act=11 err=None
+[eval:single_turn] task=1040 done=True reward=0.143 shopper=0 act=6 err=None
+[eval:single_turn] task=339 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=227 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=607 done=True reward=0.636 shopper=0 act=7 err=None
+[eval:single_turn] task=1049 done=True reward=0.333 shopper=0 act=4 err=None
+[eval:single_turn] task=1015 done=True reward=1.000 shopper=0 act=6 err=None
+[eval:single_turn] task=1259 done=True reward=0.500 shopper=0 act=3 err=None
+[eval:single_turn] task=175 done=True reward=0.250 shopper=0 act=4 err=None
+[eval:single_turn] task=361 done=True reward=0.750 shopper=0 act=5 err=None
+[eval:single_turn] task=332 done=True reward=1.000 shopper=0 act=11 err=None
+[eval:single_turn] task=1315 done=True reward=0.667 shopper=0 act=4 err=None
+[eval:single_turn] task=673 done=True reward=0.833 shopper=0 act=7 err=None
+[eval:single_turn] task=1090 done=True reward=0.429 shopper=0 act=11 err=None
+[eval:single_turn] task=510 done=True reward=0.333 shopper=0 act=11 err=None
+[eval:single_turn] task=189 done=True reward=0.900 shopper=0 act=6 err=None
+[eval:single_turn] task=839 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=890 done=True reward=1.000 shopper=0 act=6 err=None
+[eval:single_turn] task=822 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=337 done=True reward=1.000 shopper=0 act=8 err=None
+[eval:single_turn] task=957 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=944 done=True reward=1.000 shopper=0 act=12 err=None
+[eval:single_turn] task=1204 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=879 done=False reward=0.000 shopper=0 act=18 err=None
+[eval:single_turn] task=658 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=111 done=True reward=0.667 shopper=0 act=18 err=None
+[eval:single_turn] task=1174 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=698 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1400 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=384 done=True reward=0.400 shopper=0 act=25 err=None
+[eval:single_turn] task=7 done=True reward=0.778 shopper=0 act=6 err=None
+[eval:single_turn] task=602 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=315 done=True reward=0.750 shopper=0 act=6 err=None
+[eval:single_turn] task=888 done=True reward=0.333 shopper=0 act=6 err=None
+[eval:single_turn] task=313 done=True reward=0.400 shopper=0 act=6 err=None
+[eval:single_turn] task=1105 done=True reward=0.333 shopper=0 act=5 err=None
+[eval:single_turn] task=931 done=True reward=0.833 shopper=0 act=4 err=None
+[eval:single_turn] task=738 done=True reward=0.889 shopper=0 act=3 err=None
+[eval:single_turn] task=1169 done=True reward=0.250 shopper=0 act=5 err=None
+[eval:single_turn] task=1446 done=True reward=0.714 shopper=0 act=4 err=None
+[eval:single_turn] task=1483 done=True reward=0.875 shopper=0 act=10 err=None
+[eval:single_turn] task=1482 done=True reward=1.000 shopper=0 act=13 err=None
+[eval:single_turn] task=513 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=117 done=True reward=0.167 shopper=0 act=3 err=None
+[eval:single_turn] task=584 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=64 done=True reward=0.750 shopper=0 act=14 err=None
+[eval:single_turn] task=741 done=True reward=0.800 shopper=0 act=12 err=None
+[eval:single_turn] task=509 done=True reward=0.429 shopper=0 act=7 err=None
+[eval:single_turn] task=1323 done=True reward=0.100 shopper=0 act=13 err=None
+[eval:single_turn] task=405 done=True reward=0.714 shopper=0 act=4 err=None
+[eval:single_turn] task=619 done=True reward=0.667 shopper=0 act=4 err=None
+[eval:single_turn] task=1417 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=138 done=True reward=0.857 shopper=0 act=5 err=None
+[eval:single_turn] task=565 done=True reward=0.500 shopper=0 act=6 err=None
+[eval:single_turn] task=877 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=176 done=True reward=0.571 shopper=0 act=7 err=None
+[eval:single_turn] task=72 done=True reward=0.929 shopper=0 act=5 err=None
+[eval:single_turn] task=547 done=True reward=0.636 shopper=0 act=6 err=None
+[eval:single_turn] task=1300 done=True reward=0.556 shopper=0 act=16 err=None
+[eval:single_turn] task=1197 done=True reward=0.833 shopper=0 act=5 err=None
+[eval:single_turn] task=574 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1484 done=True reward=0.889 shopper=0 act=9 err=None
+[eval:single_turn] task=740 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=265 done=False reward=0.000 shopper=0 act=1 err=None
+[eval:single_turn] task=634 done=True reward=1.000 shopper=0 act=12 err=None
+[eval:single_turn] task=1079 done=True reward=0.000 shopper=0 act=4 err=None
+[eval:single_turn] task=637 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=19 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1442 done=True reward=0.250 shopper=0 act=5 err=None
+[eval:single_turn] task=710 done=True reward=0.429 shopper=0 act=4 err=None
+[eval:single_turn] task=316 done=True reward=0.500 shopper=0 act=4 err=None
+[eval:single_turn] task=1033 done=True reward=0.875 shopper=0 act=4 err=None
+[eval:single_turn] task=1004 done=False reward=0.000 shopper=0 act=21 err=None
+[eval:single_turn] task=319 done=True reward=0.333 shopper=0 act=10 err=None
+[eval:single_turn] task=244 done=True reward=0.375 shopper=0 act=4 err=None
+[eval:single_turn] task=389 done=True reward=0.750 shopper=0 act=3 err=None
+[eval:single_turn] task=605 done=True reward=0.333 shopper=0 act=4 err=None
+[eval:single_turn] task=616 done=True reward=0.750 shopper=0 act=18 err=None
+[eval:single_turn] task=1003 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=864 done=True reward=0.750 shopper=0 act=3 err=None
+[eval:single_turn] task=590 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=497 done=True reward=0.250 shopper=0 act=6 err=None
+[eval:single_turn] task=1001 done=True reward=0.667 shopper=0 act=13 err=None
+[eval:single_turn] task=242 done=True reward=0.400 shopper=0 act=11 err=None
+[eval:single_turn] task=1129 done=True reward=0.444 shopper=0 act=5 err=None
+[eval:single_turn] task=1385 done=True reward=0.750 shopper=0 act=5 err=None
+[eval:single_turn] task=1094 done=True reward=0.889 shopper=0 act=10 err=None
+[eval:single_turn] task=1085 done=True reward=0.400 shopper=0 act=7 err=None
+[eval:single_turn] task=833 done=True reward=0.750 shopper=0 act=9 err=None
+[eval:single_turn] task=1335 done=True reward=0.857 shopper=0 act=3 err=None
+[eval:single_turn] task=1045 done=True reward=0.000 shopper=0 act=4 err=None
+[eval:single_turn] task=399 done=False reward=0.000 shopper=0 act=0 err=None
+[eval:single_turn] task=17 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1488 done=True reward=0.750 shopper=0 act=7 err=None
+[eval:single_turn] task=93 done=True reward=0.200 shopper=0 act=23 err=None
+[eval:single_turn] task=764 done=True reward=0.167 shopper=0 act=14 err=None
+[eval:single_turn] task=704 done=True reward=0.875 shopper=0 act=18 err=None
+[eval:single_turn] task=41 done=True reward=1.000 shopper=0 act=9 err=None
+[eval:single_turn] task=11 done=True reward=0.500 shopper=0 act=4 err=None
+[eval:single_turn] task=562 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=655 done=True reward=0.200 shopper=0 act=3 err=None
+[eval:single_turn] task=360 done=True reward=0.833 shopper=0 act=4 err=None
+[eval:single_turn] task=1241 done=True reward=0.222 shopper=0 act=16 err=None
+[eval:single_turn] task=1083 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=880 done=True reward=0.250 shopper=0 act=5 err=None
+[eval:single_turn] task=1173 done=True reward=0.600 shopper=0 act=8 err=None
+[eval:single_turn] task=250 done=True reward=0.308 shopper=0 act=7 err=None
+[eval:single_turn] task=886 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1246 done=True reward=0.857 shopper=0 act=4 err=None
+[eval:single_turn] task=37 done=True reward=0.917 shopper=0 act=4 err=None
+[eval:single_turn] task=479 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1271 done=True reward=0.250 shopper=0 act=8 err=None
+[eval:single_turn] task=939 done=True reward=0.833 shopper=0 act=4 err=None
+[eval:single_turn] task=606 done=True reward=0.143 shopper=0 act=11 err=None
+[eval:single_turn] task=660 done=True reward=0.667 shopper=0 act=6 err=None
+[eval:single_turn] task=1058 done=True reward=0.667 shopper=0 act=6 err=None
+[eval:single_turn] task=1383 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1387 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=585 done=True reward=0.875 shopper=0 act=3 err=None
+[eval:single_turn] task=219 done=True reward=0.286 shopper=0 act=7 err=None
+[eval:single_turn] task=334 done=True reward=0.250 shopper=0 act=4 err=None
+[eval:single_turn] task=61 done=True reward=0.750 shopper=0 act=3 err=None
+[eval:single_turn] task=853 done=True reward=0.571 shopper=0 act=4 err=None
+[eval:single_turn] task=705 done=True reward=0.333 shopper=0 act=3 err=None
+[eval:single_turn] task=39 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=1054 done=True reward=0.200 shopper=0 act=4 err=None
+[eval:single_turn] task=141 done=False reward=0.000 shopper=0 act=5 err=None
+[eval:single_turn] task=522 done=True reward=0.800 shopper=0 act=4 err=None
+[eval:single_turn] task=180 done=True reward=1.000 shopper=0 act=9 err=None
+[eval:single_turn] task=821 done=False reward=0.000 shopper=0 act=7 err=None
+[eval:single_turn] task=367 done=True reward=0.444 shopper=0 act=5 err=None
+[eval:single_turn] task=1143 done=True reward=1.000 shopper=0 act=5 err=None
+[eval:single_turn] task=592 done=True reward=0.667 shopper=0 act=6 err=None
+[eval:single_turn] task=1208 done=True reward=0.714 shopper=0 act=8 err=None
+[eval:single_turn] task=1412 done=True reward=0.909 shopper=0 act=5 err=None
+[eval:single_turn] task=712 done=True reward=0.500 shopper=0 act=31 err=None
+[eval:single_turn] task=900 done=True reward=0.333 shopper=0 act=5 err=None
+[eval:single_turn] task=110 done=True reward=0.429 shopper=0 act=10 err=None
+[eval:single_turn] task=980 done=True reward=1.000 shopper=0 act=13 err=None
+[eval:single_turn] task=34 done=True reward=0.400 shopper=0 act=4 err=None
+[eval:single_turn] task=920 done=True reward=0.286 shopper=0 act=4 err=None
+[eval:single_turn] task=1319 done=True reward=0.833 shopper=0 act=4 err=None
+[eval:single_turn] task=1201 done=True reward=0.500 shopper=0 act=3 err=None
+[eval:single_turn] task=549 done=True reward=0.800 shopper=0 act=13 err=None
+[eval:single_turn] task=1140 done=True reward=1.000 shopper=0 act=8 err=None
+[eval:single_turn] task=775 done=True reward=0.500 shopper=0 act=4 err=None
+[eval:single_turn] task=571 done=True reward=0.286 shopper=0 act=4 err=None
+[eval:single_turn] task=220 done=False reward=0.000 shopper=0 act=8 err=None
+[eval:single_turn] task=1279 done=False reward=0.000 shopper=0 act=16 err=None
+[eval:single_turn] task=793 done=True reward=0.400 shopper=0 act=7 err=None
+[eval:single_turn] task=369 done=True reward=0.286 shopper=0 act=11 err=None
+[eval:single_turn] task=887 done=True reward=0.833 shopper=0 act=8 err=None
+[eval:single_turn] task=818 done=True reward=0.500 shopper=0 act=12 err=None
+[eval:single_turn] task=708 done=True reward=0.250 shopper=0 act=4 err=None
+[eval:single_turn] task=600 done=True reward=0.375 shopper=0 act=4 err=None
+[eval:single_turn] task=504 done=True reward=0.800 shopper=0 act=4 err=None
+[eval:single_turn] task=232 done=True reward=0.000 shopper=0 act=4 err=None
+[eval:single_turn] task=314 done=True reward=0.300 shopper=0 act=5 err=None
+[eval:single_turn] task=75 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=987 done=True reward=0.400 shopper=0 act=4 err=None
+[eval:single_turn] task=151 done=False reward=0.000 shopper=0 act=28 err=None
+[eval:single_turn] task=1361 done=True reward=0.200 shopper=0 act=10 err=None
+[eval:single_turn] task=1080 done=True reward=0.500 shopper=0 act=4 err=None
+[eval:single_turn] task=65 done=True reward=1.000 shopper=0 act=4 err=None
+[eval:single_turn] task=42 done=False reward=0.000 shopper=0 act=5 err=None
+[eval:single_turn] task=746 done=True reward=1.000 shopper=0 act=6 err=None
+[eval:single_turn] task=1192 done=True reward=0.875 shopper=0 act=9 err=None
+[eval:single_turn] task=102 done=True reward=0.250 shopper=0 act=13 err=None
+[eval:single_turn] task=418 done=True reward=0.167 shopper=0 act=17 err=None
+[eval:single_turn] task=251 done=False reward=0.000 shopper=0 act=17 err=None
+[eval:single_turn] task=644 done=False reward=0.000 shopper=0 act=39 err=pi reached max tool calls (40)
+{
+  "samples": 200,
+  "done_rate": 0.94,
+  "r_loose": 0.603318,
+  "r_hard": 0.285745,
+  "r_success": 0.25,
+  "right_product_rate": 0.44,
+  "avg_shopper_calls": 0.0,
+  "avg_shop_act_calls": 7.035,
+  "r_type": 0.94,
+  "r_att": 0.655117,
+  "r_option": 0.313333,
+  "r_price": 0.745,
+  "pass_at_k": {
+    "tasks": 200,
+    "samples_per_task": 1,
+    "reward_variance_task_fraction": 0.0,
+    "all_zero_reward_task_fraction": 0.09,
+    "pass_success": 0.25,
+    "pass_positive_reward": 0.91,
+    "pass_done": 0.94,
+    "pass_right_product": 0.44
+  }
+}
+EVAL_COMPLETE_SEC=58 OUTPUT=/content/verl_runs/eval_v49k_sft_1ep_200.json
+=== SFT1EP_COMPLETE ===

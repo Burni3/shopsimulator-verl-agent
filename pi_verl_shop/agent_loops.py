@@ -12,6 +12,7 @@ Provides two registered AgentLoops:
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import secrets
@@ -27,6 +28,7 @@ from verl.experimental.agent_loop.agent_loop import (
 )
 
 from .common import MULTI_TURN_USER_PROMPT, SINGLE_TURN_USER_PROMPT, prompt_text
+from .credit_assignment import extract_turn_phase_spans
 from .pi_harness import InfrastructureError, PiRunResult, run_pi
 from .verl_openai_adapter import VerlOpenAIAdapter
 
@@ -38,6 +40,17 @@ _ADAPTERS: dict[int, VerlOpenAIAdapter] = {}
 # shop_extension.ts / shop_multiturn_extension.ts once without a cold-cache race.
 _PI_WARMUP_LOCK = asyncio.Lock()
 _PI_WARMED_MODES: set[str] = set()
+# Bound concurrent active ShopSimulator environments below the 20-slot pool cap
+# (critical when batch_size * rollout_n > 20, e.g. 4 * 8 = 32).
+_ROLLOUT_SEM: asyncio.Semaphore | None = None
+
+
+def _get_rollout_sem() -> asyncio.Semaphore:
+    global _ROLLOUT_SEM
+    if _ROLLOUT_SEM is None:
+        cap = max(1, int(os.environ.get("SHOP_MAX_CONCURRENT_ROLLOUTS", "18")))
+        _ROLLOUT_SEM = asyncio.Semaphore(cap)
+    return _ROLLOUT_SEM
 
 
 def _get_or_create_adapter(tokenizer: Any, server_manager: Any) -> VerlOpenAIAdapter:
@@ -153,28 +166,29 @@ class _BasePiShopAgentLoop(AgentLoopBase):
                 max_tool_calls=self.max_turns,
             )
 
-        try:
-            if self.mode not in _PI_WARMED_MODES:
-                async with _PI_WARMUP_LOCK:
-                    if self.mode not in _PI_WARMED_MODES:
-                        result = await _exec_pi()
-                        _PI_WARMED_MODES.add(self.mode)
-                    else:
-                        result = await _exec_pi()
-            else:
-                result = await _exec_pi()
-        except InfrastructureError as exc:
-            logger.warning("[%s] Pi InfrastructureError task=%s: %s", self.mode, task_id, exc)
-            result = exc.result or PiRunResult(exit_code=-1, error=str(exc), error_kind="infrastructure_error")
-        except Exception as exc:
-            logger.exception("[%s] Unexpected rollout error task=%s", self.mode, task_id)
-            result = PiRunResult(exit_code=-1, error=str(exc), error_kind="infrastructure_error")
-        finally:
-            if result is not None and result.env_idx is not None and not (result.done or result.over):
-                await _release_env(self.env_url, result.env_idx, session_id)
-            if self.mode == "multi_turn_user":
-                await _release_shopper(self.shopper_url, session_id)
-            self.adapter.drop_session(session_id)
+        async with _get_rollout_sem():
+            try:
+                if self.mode not in _PI_WARMED_MODES:
+                    async with _PI_WARMUP_LOCK:
+                        if self.mode not in _PI_WARMED_MODES:
+                            result = await _exec_pi()
+                            _PI_WARMED_MODES.add(self.mode)
+                        else:
+                            result = await _exec_pi()
+                else:
+                    result = await _exec_pi()
+            except InfrastructureError as exc:
+                logger.warning("[%s] Pi InfrastructureError task=%s: %s", self.mode, task_id, exc)
+                result = exc.result or PiRunResult(exit_code=-1, error=str(exc), error_kind="infrastructure_error")
+            except Exception as exc:
+                logger.exception("[%s] Unexpected rollout error task=%s", self.mode, task_id)
+                result = PiRunResult(exit_code=-1, error=str(exc), error_kind="infrastructure_error")
+            finally:
+                await self.adapter.close_and_wait_session(session_id, timeout=120.0)
+                if result is not None and result.env_idx is not None and not (result.done or result.over):
+                    await _release_env(self.env_url, result.env_idx, session_id)
+                if self.mode == "multi_turn_user":
+                    await _release_shopper(self.shopper_url, session_id)
 
         assert result is not None
         reward = float(result.reward) if result.done else 0.0
@@ -200,6 +214,8 @@ class _BasePiShopAgentLoop(AgentLoopBase):
             response_mask = response_mask[: self.response_length]
             response_logprobs = response_logprobs[: self.response_length]
 
+        turn_phase_spans = extract_turn_phase_spans(response_ids, response_mask, self.tokenizer)
+
         metrics = AgentLoopMetrics(
             generate_sequences=sess.generate_time_sec,
             tool_calls=sess.tool_time_sec,
@@ -223,6 +239,7 @@ class _BasePiShopAgentLoop(AgentLoopBase):
                 "reward_detail": result.reward_detail,
                 "purchase_asin": result.purchase_asin or "",
                 "goal_asin": result.goal_asin or "",
+                "turn_phase_spans": json.dumps(turn_phase_spans, separators=(",", ":")),
                 "tool_calls": result.tool_calls,
                 "shopper_calls": result.shopper_calls,
                 "shop_act_calls": result.shop_act_calls,

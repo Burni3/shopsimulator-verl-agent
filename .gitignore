@@ -5,7 +5,12 @@ __pycache__/
 .venv/
 .env
 *.log
-!results/*.log
+!results/**/*.log
+*_sglang.log
+*.tar.gz
+service_logs/
+telemetry/
+sent_cmds/
 *.pt
 *.parquet
 runs/

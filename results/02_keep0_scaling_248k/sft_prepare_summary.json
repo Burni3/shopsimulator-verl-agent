@@ -1,0 +1,10 @@
+{
+  "mode": "single_turn",
+  "input_trajectories": 493,
+  "kept_records": 480,
+  "skipped_too_long": 13,
+  "train_rows": 432,
+  "val_rows": 48,
+  "max_tokens": 16384,
+  "max_obs_chars": 0
+}

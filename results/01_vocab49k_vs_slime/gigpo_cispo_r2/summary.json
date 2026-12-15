@@ -1,0 +1,54 @@
+{
+  "experiment": "verl_r2_cispo_credit_g8_vocab49k_g4",
+  "framework": "veRL 0.10 (FSDP resident OFFLOAD=0 + SGLang Async AgentLoop)",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+  "train_sec": 4303,
+  "metrics_keep0": {
+    "samples": 200,
+    "done_rate": 1.0,
+    "r_loose": 0.737786,
+    "r_hard": 0.461208,
+    "r_success": 0.44,
+    "right_product_rate": 0.58,
+    "avg_shopper_calls": 0.0,
+    "avg_shop_act_calls": 4.425,
+    "r_type": 1.0,
+    "r_att": 0.781442,
+    "r_option": 0.489167,
+    "r_price": 0.865,
+    "pass_at_k": {
+      "tasks": 200,
+      "samples_per_task": 1,
+      "reward_variance_task_fraction": 0.0,
+      "all_zero_reward_task_fraction": 0.04,
+      "pass_success": 0.44,
+      "pass_positive_reward": 0.96,
+      "pass_done": 1.0,
+      "pass_right_product": 0.58
+    }
+  },
+  "metrics_keep3": {
+    "samples": 200,
+    "done_rate": 1.0,
+    "r_loose": 0.732591,
+    "r_hard": 0.454854,
+    "r_success": 0.415,
+    "right_product_rate": 0.56,
+    "avg_shopper_calls": 0.0,
+    "avg_shop_act_calls": 4.535,
+    "r_type": 1.0,
+    "r_att": 0.776938,
+    "r_option": 0.480833,
+    "r_price": 0.865,
+    "pass_at_k": {
+      "tasks": 200,
+      "samples_per_task": 1,
+      "reward_variance_task_fraction": 0.0,
+      "all_zero_reward_task_fraction": 0.025,
+      "pass_success": 0.415,
+      "pass_positive_reward": 0.975,
+      "pass_done": 1.0,
+      "pass_right_product": 0.56
+    }
+  }
+}

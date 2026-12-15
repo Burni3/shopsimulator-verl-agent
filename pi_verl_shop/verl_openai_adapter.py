@@ -223,6 +223,12 @@ class VerlAdapterSession:
     last_turn_end_time: float | None = None
     min_global_steps: int | None = None
     max_global_steps: int | None = None
+    closed: bool = False
+    in_flight: int = 0
+    idle_event: asyncio.Event = dataclasses.field(default_factory=asyncio.Event)
+
+    def __post_init__(self) -> None:
+        self.idle_event.set()
 
 
 class VerlOpenAIAdapter:
@@ -305,6 +311,31 @@ class VerlOpenAIAdapter:
         return self.sessions.get(session_id)
 
     def drop_session(self, session_id: str) -> VerlAdapterSession | None:
+        sess = self.sessions.pop(session_id, None)
+        if sess is not None:
+            sess.closed = True
+        return sess
+
+    async def close_and_wait_session(self, session_id: str, timeout: float = 120.0) -> VerlAdapterSession | None:
+        """Reject any new generate requests for `session_id` and drain in-flight SGLang calls.
+
+        Prevents `SGLangHttpServer.sleep()` (`release_memory_occupation`) from firing while an
+        orphaned Pi HTTP request still has an active `server_manager.generate(...)` call.
+        """
+        sess = self.sessions.get(session_id)
+        if sess is None:
+            return None
+        sess.closed = True
+        if sess.in_flight > 0:
+            logger.warning(
+                "Waiting for %d in-flight SGLang request(s) to drain for session %s",
+                sess.in_flight,
+                session_id,
+            )
+            try:
+                await asyncio.wait_for(sess.idle_event.wait(), timeout=timeout)
+            except asyncio.TimeoutError:
+                logger.error("Timed out draining in-flight SGLang request for session %s", session_id)
         return self.sessions.pop(session_id, None)
 
     def _tokenize_delta(self, new_messages: list[dict[str, Any]], enable_thinking: bool) -> list[int]:
@@ -356,8 +387,8 @@ class VerlOpenAIAdapter:
         auth = request.headers.get("Authorization", "")
         sid = auth.removeprefix("Bearer ").strip() if auth.startswith("Bearer ") else ""
         sess = self.sessions.get(sid)
-        if sess is None:
-            return web.json_response({"error": {"message": f"unknown session id: {sid}"}}, status=401)
+        if sess is None or sess.closed:
+            return web.json_response({"error": {"message": f"unknown or closed session id: {sid}"}}, status=401)
 
         body = await request.json()
         messages = _translate_messages(body.get("messages") or [])
@@ -418,13 +449,24 @@ class VerlOpenAIAdapter:
             max_new = min(max_new, req_max)
         sp["max_tokens"] = max_new
 
+        if sess.closed:
+            return web.json_response({"error": {"message": "session closed"}}, status=499)
+
         t0 = time.perf_counter()
         req_id = f"{sess.request_id_prefix}-t{sess.turns}-{secrets.token_hex(3)}"
-        out_ids, out_lps, out_extra = await self._call_server_manager(
-            request_id=req_id,
-            prompt_ids=sess.running_ids,
-            sampling_params=sp,
-        )
+        sess.in_flight += 1
+        sess.idle_event.clear()
+        try:
+            out_ids, out_lps, out_extra = await self._call_server_manager(
+                request_id=req_id,
+                prompt_ids=sess.running_ids,
+                sampling_params=sp,
+            )
+        finally:
+            sess.in_flight -= 1
+            if sess.in_flight <= 0:
+                sess.in_flight = 0
+                sess.idle_event.set()
         sess.generate_time_sec += max(0.0, time.perf_counter() - t0)
         for step_key in ("min_global_steps", "global_steps"):
             if out_extra.get(step_key) is not None:

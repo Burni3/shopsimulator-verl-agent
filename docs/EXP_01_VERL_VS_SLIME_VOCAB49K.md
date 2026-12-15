@@ -16,6 +16,9 @@ All veRL runs and Slime `gspo_vocab49k` ran on identical **NVIDIA RTX PRO 6000 B
 | `author_grpo` (100 steps) | Slime (Megatron) | 248k | 3 | 0.7168 | 0.4404 | 40.0% | 54.0% | 0.4533 | 0.7635 | 0.875 | 95.5% | — | — |
 | **`verl_grpo_vocab49k` (100 steps)** | **veRL 0.10 (FSDP)** | **49k** | **0** | **0.7896** | **0.5657** | **53.0%** | **62.5%** | **0.5933** | **0.8295** | **0.875** | **98.5%** | **39.3m (2360s)** | **47s** |
 | **`verl_grpo_vocab49k` (cross-check)** | **veRL 0.10 (FSDP)** | **49k** | **3** | **0.7977** | **0.5667** | **53.0%** | **62.0%** | **0.5892** | **0.8370** | **0.900** | **98.5%** | *(same ckpt)* | **72s** |
+| `slime_r2_cispo_credit_g8` (125 steps, G=8) | Slime (Megatron) | 49k | 3 | 0.7363 | 0.4681 | 43.0% | 55.0% | 0.5025 | 0.7766 | 0.885 | 100.0% | 77.4m (4642s) | 154s |
+| `verl_r2_cispo_credit_g8` (125 steps, G=8) | veRL 0.10 (FSDP) | 49k | 0 | 0.7378 | 0.4612 | 44.0% | 58.0% | 0.4892 | 0.7814 | 0.865 | 100.0% | 71.7m (4303s) | — |
+| `verl_r2_cispo_credit_g8` (cross-check) | veRL 0.10 (FSDP) | 49k | 3 | 0.7326 | 0.4549 | 41.5% | 56.0% | 0.4808 | 0.7769 | 0.865 | 100.0% | *(same ckpt)* | — |
 
 ## 2. Key Takeaways & Attribution
 
@@ -40,10 +43,12 @@ All veRL runs and Slime `gspo_vocab49k` ran on identical **NVIDIA RTX PRO 6000 B
    - Safe high-utilization 96GB SFT profile (`scripts/run_sft_*.sh`): **`GRAD_CKPT=true` + `MAX_TOKEN_LEN_PER_GPU=49152`** (`3× MAX_LENGTH`), achieving **100% GPU utilization**, **`30.64 GB` allocated / `35.27 GB` reserved (`39.4 GB` nvidia-smi)**, zero OOM, and `369s` per epoch.
    - High-utilization 96GB GRPO profile: **`OFFLOAD=0` + `SGLANG_MEM=0.65` + `GRAD_CKPT=true`**, holding **`~77.5 / 97.9 GB` VRAM** and **91–99% GPU utilization** with zero OOM across all 100 steps.
 
+5. **Strict 1-to-1 Framework Parity on R2 CISPO + Phase/GiGPO Credit Assignment (`verl_r2_cispo_credit_g8`)**:
+   - Starting from the exact same Slime `sft_v2_clean_vocab49k_ep2` checkpoint (`27.0% r_success`), reproducing the exact `G=8` CISPO + phase-decomposed & same-ASIN GiGPO turn-level credit assignment (`pi_verl_shop/credit_assignment.py` + `pi_verl_shop/main_ppo_gigpo.py`) yields **`44.0%` (`keep=0`) / `41.5%` (`keep=3`)** with `done_rate = 100.0%` in `71.7 min`, matching Slime R2 (`43.0%`, `77.4 min`).
+   - Comparing `verl_grpo_vocab49k` (`53.0%` from whole-trajectory veRL SFT) vs `verl_r2_cispo_credit_g8` (`44.0%` from Slime turn-level SFT v2) confirms that **whole-trajectory monotonic `keep=0` SFT + standard GRPO** delivers a substantially stronger cold start and RL ceiling than turn-level SFT + shaped reward.
+
 ## 3. Raw Result Artifacts
 
-All raw per-task JSON outputs and full training logs are archived in `results/vocab49k_benchmark/`:
-- `eval_v49k_sft_1ep_200.json` / `sft_vocab49k_1ep_train.log`
-- `eval_v49k_sft_3ep_200.json` / `sft_vocab49k_3ep_train.log`
-- `eval_v49k_grpo_200.json` / `eval_v49k_grpo_200_keep3.json` / `grpo_vocab49k_train.log`
-- `vocab49k_comparison_summary.json`
+All raw per-task JSON outputs and training logs are archived in `results/01_vocab49k_vs_slime/`:
+- `grpo_vocab49k/`: `eval_v49k_sft_1ep_200.json`, `eval_v49k_sft_3ep_200.json`, `eval_v49k_grpo_200.json`, `eval_v49k_grpo_200_keep3.json`, `vocab49k_comparison_summary.json`, and training logs
+- `gigpo_cispo_r2/`: `eval_verl_r2_gigpo_200_keep0.json`, `eval_verl_r2_gigpo_200_keep3.json`, `summary.json`, `train.log`
