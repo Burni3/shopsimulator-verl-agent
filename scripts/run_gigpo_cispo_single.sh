@@ -9,7 +9,7 @@
 set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 [ -f "${WORK_ROOT}/env.sh" ] && source "${WORK_ROOT}/env.sh"
 VERL_PYTHON="${VERL_PYTHON:-${MAMBA_ROOT_PREFIX:-${WORK_ROOT}/micromamba}/envs/slime/bin/python}"
 
@@ -124,7 +124,7 @@ curl -sf -X POST "${SHOP_ENV_URL}" -H 'content-type: application/json' --data '{
   custom_reward_function.name=compute_score \
   trainer.critic_warmup=0 \
   trainer.logger='["console"]' \
-  trainer.project_name="pi-verl-shopsimulator" \
+  trainer.project_name="shopsimulator-verl-agent" \
   trainer.experiment_name="r2_cispo_credit_g8_vocab49k" \
   trainer.n_gpus_per_node=1 \
   trainer.nnodes=1 \

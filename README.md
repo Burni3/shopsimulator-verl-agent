@@ -135,7 +135,7 @@ shopsimulator-verl-agent/
 
 ### 1. 环境初始化与服务启动
 ```bash
-# 安装 veRL 0.10 + pi-verl-shopsimulator（Colab 上基于 HF 缓存约 2 分钟就绪）
+# 安装 veRL 0.10 + shopsimulator-verl-agent（Colab 上基于 HF 缓存约 2 分钟就绪）
 bash scripts/setup_verl_colab.sh
 
 # 配置外部 API（方案二 ShopperServer 与教师采集使用；也可指向本地 SGLang/vLLM）

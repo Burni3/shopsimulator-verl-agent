@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pi-verl-shopsimulator"
+name = "shopsimulator-verl-agent"
 version = "0.1.0"
 description = "Pi + veRL + ShopSimulator (Single-Turn & Multi-Turn User-Interactive SFT + GRPO)"
 readme = "README.md"

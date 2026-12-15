@@ -1,6 +1,6 @@
 # 架构设计：从 Pi + Slime 迁移到 Pi + veRL（单轮 & 多轮用户交互双方案）
 
-本文档说明 `pi-verl-shopsimulator` 的核心架构设计，以及它如何同时覆盖：
+本文档说明 `shopsimulator-verl-agent` 的核心架构设计，以及它如何同时覆盖：
 1. **方案一（Single-Turn Task Mode）**：完整迁移 `pi-slime-shopsimulator` 的单轮任务模式（`shop_reset` + `shop_act`），底层训练框架由 **THUDM/Slime (Megatron + SGLang)** 切换为 **volcengine/veRL (FSDP + SGLang Async AgentLoop)**。
 2. **方案二（Multi-Turn User-Interactive Mode）**：落地原论文 *ShopSimulator (ACL 2026, arXiv:2601.18225)* 中的三方多轮交互设定（**ShopperSimulator + Shopping Agent + ShopEnv**），通过 Pi 工具集（`shop_reset` + `ask_shopper` + `shop_act`）完成端到端 SFT + 在线 GRPO。
 
@@ -8,7 +8,7 @@
 
 ## 一、Slime vs veRL 架构对比与迁移要点
 
-| 维度 | 原方案 (`pi-slime-shopsimulator`) | 迁移方案 (`pi-verl-shopsimulator`) |
+| 维度 | 原方案 (`pi-slime-shopsimulator`) | 迁移方案 (`shopsimulator-verl-agent`) |
 | :--- | :--- | :--- |
 | **RL 训练引擎** | THUDM/Slime + Megatron-LM (`torch_dist` 转换) | `volcengine/verl` + PyTorch FSDP/FSDP2（直接使用 HF 权重，无需 Megatron 转换） |
 | **推理与 Rollout 引擎** | SGLang Router + Slime `OpenAIAdapter` | veRL `AsyncLLMServerManager` (SGLang async mode) + `VerlOpenAIAdapter` |

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 [ -f "${WORK_ROOT}/env.sh" ] && source "${WORK_ROOT}/env.sh"
 VERL_PYTHON="${VERL_PYTHON:-${MAMBA_ROOT_PREFIX:-${WORK_ROOT}/micromamba}/envs/slime/bin/python}"
 TORCHRUN_BIN="$(dirname "${VERL_PYTHON}")/torchrun"
@@ -68,7 +68,7 @@ fi
   optim.clip_grad=1.0 \
   checkpoint.save_contents='["hf_model"]' \
   trainer.default_local_dir="${SAVE_DIR}" \
-  trainer.project_name="pi-verl-shopsimulator" \
+  trainer.project_name="shopsimulator-verl-agent" \
   trainer.experiment_name="sft_multi_turn_user" \
   trainer.total_epochs="${TOTAL_EPOCHS}" \
   trainer.test_freq=999999 \

@@ -8,7 +8,7 @@
 set -euo pipefail
 
 export WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-export REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+export REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 export HF_CACHE_REPO="${HF_CACHE_REPO:-your-hf-username/pi-slime-shopsimulator-cache}"
 export SUITE_NAME="${SUITE_NAME:-verl_scale248k_keep0_v1}"
 export OUT_DIR="${OUT_DIR:-/content/scaling_248k_results}"
@@ -248,7 +248,7 @@ run_sft_model() {
     optim.clip_grad=1.0 \
     checkpoint.save_contents='["hf_model"]' \
     trainer.default_local_dir="${sft_dir}" \
-    trainer.project_name="pi-verl-shopsimulator" \
+    trainer.project_name="shopsimulator-verl-agent" \
     trainer.experiment_name="sft_${size_tag}_248k_keep0" \
     trainer.total_epochs="${epochs}" \
     trainer.test_freq="${steps_per_ep}" \
@@ -373,7 +373,7 @@ run_grpo_model() {
     custom_reward_function.name=compute_score \
     trainer.critic_warmup=0 \
     trainer.logger='["console"]' \
-    trainer.project_name="pi-verl-shopsimulator" \
+    trainer.project_name="shopsimulator-verl-agent" \
     trainer.experiment_name="grpo_${size_tag}_248k_keep0" \
     trainer.n_gpus_per_node=1 \
     trainer.nnodes=1 \

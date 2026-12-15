@@ -1,4 +1,4 @@
-"""Offline unit tests for pi-verl-shopsimulator components."""
+"""Offline unit tests for shopsimulator-verl-agent components."""
 
 from __future__ import annotations
 

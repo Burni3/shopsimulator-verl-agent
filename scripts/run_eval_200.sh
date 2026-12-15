@@ -3,7 +3,7 @@
 set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 [ -f "${WORK_ROOT}/env.sh" ] && source "${WORK_ROOT}/env.sh"
 VERL_PYTHON="${VERL_PYTHON:-${MAMBA_ROOT_PREFIX:-${WORK_ROOT}/micromamba}/envs/slime/bin/python}"
 SLIME_ENV="$(dirname "$(dirname "${VERL_PYTHON}")")"

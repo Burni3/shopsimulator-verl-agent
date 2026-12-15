@@ -3,7 +3,7 @@
 set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 if [ -f "${WORK_ROOT}/env.sh" ]; then
   source "${WORK_ROOT}/env.sh"
 fi

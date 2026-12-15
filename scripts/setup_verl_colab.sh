@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Zero-click Colab setup: restores prebuilt SGLang/PyTorch/Pi/ShopSimulator cache from HF,
-# then installs volcengine/verl + pi-verl-shopsimulator cleanly without clobbering CUDA/SGLang wheels.
+# then installs volcengine/verl + shopsimulator-verl-agent cleanly without clobbering CUDA/SGLang wheels.
 set -euo pipefail
 
 export WORK_ROOT="${WORK_ROOT:-/content/pi-slime-work}"
-export REPO_ROOT="${REPO_ROOT:-/content/pi-verl-shopsimulator}"
+export REPO_ROOT="${REPO_ROOT:-/content/shopsimulator-verl-agent}"
 export VERL_DIR="${VERL_DIR:-${WORK_ROOT}/verl}"
 export HF_CACHE_REPO="${HF_CACHE_REPO:-your-hf-username/pi-slime-shopsimulator-cache}"
 
@@ -85,7 +85,7 @@ fi
   "tensordict>=0.8.0,<=0.14.3,!=0.9.0" "torchdata>=0.8.0" "pylatexenc" "peft>=0.13.0" \
   "pandas>=2.0.0" "aiohttp>=3.9.0" "accelerate>=0.34.0" "datasets>=2.20.0"
 
-echo "=== Installing pi-verl-shopsimulator in editable mode ==="
+echo "=== Installing shopsimulator-verl-agent in editable mode ==="
 "${VERL_PYTHON}" -m pip install -q --no-deps -e "${REPO_ROOT}"
 
 # Compat shim: verl 0.11 imports admin_auth_headers / bearer_auth_headers from sglang.srt.utils.auth
